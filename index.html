@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6d28d9" />
-  <title>Glamurosa Import — Cotizador y Pedidos SHEIN</title>
+  <title>Glamurosa Import — Cotizador, Rastreo y Gestión</title>
   <style>
     :root {
       --bg: #faf7ff;
       --card: #ffffff;
       --primary: #6d28d9;
       --primary-dark: #4c1d95;
+      --primary-soft: #f3e8ff;
       --accent: #db2777;
       --text: #1f1635;
       --muted: #6b5f84;
@@ -21,218 +22,229 @@
       --warn-text: #92400e;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #f3e8ff 0%, var(--bg) 220px);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      padding-bottom: 48px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 18px 16px 14px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(76, 29, 149, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .nav-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(31, 22, 53, 0.06);
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(109, 40, 217, 0.28);
     }
 
     .container {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 14px 48px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(109, 40, 217, 0.2);
-      margin-bottom: 16px;
+    .tab-panel {
+      display: none;
     }
 
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      letter-spacing: 0.2px;
-    }
-
-    .hero p {
-      margin: 0 0 12px;
-      font-size: 0.92rem;
-      opacity: 0.95;
-      line-height: 1.4;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .tab-panel.active {
+      display: block;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(31, 22, 53, 0.04);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.05);
     }
 
     .card h2 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 1.08rem;
       color: var(--primary-dark);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 480px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin: 10px 0 5px;
       color: var(--text);
     }
 
-    input, select, textarea {
+    input,
+    select {
       width: 100%;
       padding: 11px 12px;
-      border: 1px solid #d4c5ee;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-size: 0.95rem;
+      background: #ffffff;
       color: var(--text);
-      background: #fff;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus {
       outline: 2px solid rgba(109, 40, 217, 0.25);
       border-color: var(--primary);
     }
 
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     .summary-box {
-      background: #faf5ff;
-      border: 1px dashed #c4b5fd;
-      border-radius: 14px;
-      padding: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       margin-top: 14px;
     }
 
-    .summary-row {
+    .summary-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 5px 0;
-      font-size: 0.92rem;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
     }
 
-    .summary-row.total {
-      border-top: 1px solid #ddd6fe;
-      margin-top: 6px;
-      padding-top: 10px;
-      font-weight: 700;
+    .summary-line.total {
+      font-weight: 800;
       font-size: 1.05rem;
       color: var(--primary-dark);
+      border-top: 1px dashed #c4b5fd;
+      padding-top: 8px;
+      margin-top: 6px;
     }
 
-    .split-box {
+    .split-boxes {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 10px;
     }
 
-    .split-card {
-      background: #fff;
+    .split-box {
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px;
       text-align: center;
     }
 
-    .split-card small {
+    .split-box small {
       display: block;
       color: var(--muted);
-      font-size: 0.76rem;
-      margin-bottom: 3px;
+      font-size: 0.78rem;
     }
 
-    .split-card strong {
+    .split-box strong {
       font-size: 1.05rem;
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    @media (max-width: 480px) {
-      .btn-row { grid-template-columns: 1fr; }
-    }
-
-    button {
+    .btn {
+      width: 100%;
       border: none;
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      margin-top: 10px;
     }
-
-    button:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
     }
 
     .btn-whatsapp {
       background: #16a34a;
-      color: #fff;
+      color: #ffffff;
     }
 
     .btn-secondary {
-      background: #ede9fe;
+      background: var(--primary-soft);
       color: var(--primary-dark);
+      border: 1px solid var(--border);
     }
 
-    .btn-small {
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      border-radius: 9px;
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      margin-top: 0;
     }
 
-    .status-banner {
+    .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
       display: none;
     }
 
-    .status-banner.ok {
+    .status-msg.ok {
       display: block;
       background: var(--success-bg);
       color: var(--success-text);
     }
 
-    .status-banner.warn {
+    .status-msg.err {
       display: block;
       background: var(--warn-bg);
       color: var(--warn-text);
@@ -240,13 +252,13 @@
 
     .order-item {
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
-      margin-bottom: 10px;
+      margin-top: 10px;
       background: #fcfaff;
     }
 
-    .order-top {
+    .order-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -254,316 +266,533 @@
       margin-bottom: 6px;
     }
 
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #ede9fe;
+    .badge {
+      background: var(--primary-soft);
       color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
-    .muted { color: var(--muted); font-size: 0.84rem; }
-
-    .install-tip {
-      font-size: 0.84rem;
+    .muted {
       color: var(--muted);
-      line-height: 1.45;
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <h1>Glamurosa Import</h1>
-      <p>Pedidos y cotizaciones SHEIN — Maracaibo, Estado Zulia. Reglas claras y transparentes para cada compra.</p>
-      <div class="badges">
-        <span class="badge">Precio SHEIN + $1 USD / prenda</span>
-        <span class="badge">Envío Gratis ($0 USD)</span>
-        <span class="badge">50% Adelanto / 50% Contra Entrega</span>
-      </div>
-    </section>
+  <header>
+    <h1>Glamurosa Import</h1>
+    <p>Cotizador SHEIN • Rastreo • Clientes • Gestora</p>
+  </header>
 
-    <section class="card">
-      <h2>Nueva Cotización / Pedido SHEIN</h2>
-      <form id="pedidoForm">
-        <div class="grid-2">
-          <div>
-            <label for="cliente">Nombre del cliente</label>
-            <input id="cliente" type="text" placeholder="Ej. Valentina Pérez" required />
-          </div>
-          <div>
-            <label for="telefono">Teléfono / WhatsApp cliente</label>
-            <input id="telefono" type="tel" placeholder="Ej. 0414-0000000" />
-          </div>
-        </div>
+  <nav class="nav-tabs" aria-label="Secciones de la aplicación">
+    <button class="tab-btn active" data-tab="cotizador" type="button">Cotizador</button>
+    <button class="tab-btn" data-tab="rastreo" type="button">Rastreo</button>
+    <button class="tab-btn" data-tab="clientes" type="button">Clientes</button>
+    <button class="tab-btn" data-tab="gestora" type="button">Gestora</button>
+  </nav>
 
-        <div class="grid-2" style="margin-top: 10px;">
+  <main class="container">
+    <!-- PESTAÑA 1: COTIZADOR -->
+    <section id="tab-cotizador" class="tab-panel active">
+      <div class="card">
+        <h2>Cotizador de Pedido SHEIN</h2>
+        <label for="clienteNombre">Nombre del cliente</label>
+        <input id="clienteNombre" type="text" placeholder="Ej. María Pérez" />
+
+        <label for="clienteTelefono">WhatsApp / Teléfono del cliente</label>
+        <input id="clienteTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+        <label for="enlaceShein">Enlace de la prenda (SHEIN)</label>
+        <input id="enlaceShein" type="url" placeholder="https://onelink.shein.com/..." />
+
+        <div class="row-2">
           <div>
-            <label for="precioShein">Precio oficial en SHEIN (USD)</label>
-            <input id="precioShein" type="number" step="0.01" min="0" value="25.00" required />
+            <label for="precioPagina">Precio en página ($ USD)</label>
+            <input id="precioPagina" type="number" step="0.01" min="0" value="25.00" />
           </div>
           <div>
             <label for="cantidadPrendas">Cantidad de prendas</label>
-            <input id="cantidadPrendas" type="number" step="1" min="1" value="1" required />
+            <input id="cantidadPrendas" type="number" min="1" step="1" value="1" />
           </div>
-        </div>
-
-        <div style="margin-top: 10px;">
-          <label for="detalles">Detalles / Enlaces o tallas de prendas</label>
-          <textarea id="detalles" rows="2" placeholder="Ej. Vestido lila talla M, blusa blanca talla S..."></textarea>
         </div>
 
         <div class="summary-box">
-          <div class="summary-row">
+          <div class="summary-line">
             <span>Subtotal SHEIN:</span>
-            <strong id="outSubtotal">$25.00</strong>
+            <strong id="resSubtotal">$25.00</strong>
           </div>
-          <div class="summary-row">
+          <div class="summary-line">
             <span>Comisión ($1.00 USD x prenda):</span>
-            <strong id="outComision">$1.00</strong>
+            <strong id="resComision">$1.00</strong>
           </div>
-          <div class="summary-row">
+          <div class="summary-line">
             <span>Envío:</span>
-            <strong style="color: #15803d;">GRATIS ($0.00)</strong>
+            <strong style="color:#065f46;">GRATIS ($0.00)</strong>
           </div>
-          <div class="summary-row total">
+          <div class="summary-line total">
             <span>Total a pagar:</span>
-            <span id="outTotal">$26.00</span>
+            <span id="resTotal">$26.00</span>
           </div>
-
-          <div class="split-box">
-            <div class="split-card">
+          <div class="split-boxes">
+            <div class="split-box">
               <small>Adelanto (50%)</small>
-              <strong id="outAdelanto">$13.00</strong>
+              <strong id="resAdelanto">$13.00</strong>
             </div>
-            <div class="split-card">
+            <div class="split-box">
               <small>Contra entrega (50%)</small>
-              <strong id="outRestante">$13.00</strong>
+              <strong id="resEntrega">$13.00</strong>
             </div>
           </div>
         </div>
 
-        <div class="btn-row">
-          <button type="submit" class="btn-primary" id="btnGuardar">Guardar en Firestore</button>
-          <button type="button" class="btn-whatsapp" id="btnWhatsapp">Enviar por WhatsApp</button>
-        </div>
-
-        <div id="statusBanner" class="status-banner"></div>
-      </form>
-    </section>
-
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <h2 style="margin:0;">Pedidos Guardados</h2>
-        <button type="button" class="btn-secondary btn-small" id="btnRefrescar">Actualizar</button>
+        <button id="btnGuardarPedido" class="btn btn-primary" type="button">Guardar en Firestore</button>
+        <button id="btnEnviarWhatsapp" class="btn btn-whatsapp" type="button">Enviar por WhatsApp</button>
+        <div id="msgCotizador" class="status-msg"></div>
       </div>
-      <div id="listaPedidos" class="muted">Cargando pedidos...</div>
+
+      <div class="card">
+        <div class="order-header">
+          <h2 style="margin:0;">Pedidos Guardados</h2>
+          <button id="btnActualizarCotizador" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
+        </div>
+        <div id="listaCotizador" class="muted">Cargando pedidos...</div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Instalar en tu Teléfono (Web App)</h2>
-      <p class="install-tip">
-        Una vez publicado este sitio en tu enlace público (HTTPS), abre el enlace en el navegador de tu teléfono, toca el menú de opciones y selecciona <strong>"Agregar a pantalla de inicio"</strong> o <strong>"Instalar aplicación"</strong> para usarlo como app.
-      </p>
+    <!-- PESTAÑA 2: RASTREO -->
+    <section id="tab-rastreo" class="tab-panel">
+      <div class="card">
+        <h2>Rastrear Pedido</h2>
+        <p class="muted">Consulta el estado de tu pedido usando tu código de pedido o tu número de teléfono.</p>
+        <label for="busquedaRastreo">Código de pedido o teléfono</label>
+        <input id="busquedaRastreo" type="text" placeholder="Ej. GL-1042 o 0414..." />
+        <button id="btnBuscarRastreo" class="btn btn-primary" type="button">Buscar estado</button>
+        <div id="resultadoRastreo"></div>
+      </div>
     </section>
-  </div>
+
+    <!-- PESTAÑA 3: INICIO DE SESIÓN CLIENTES -->
+    <section id="tab-clientes" class="tab-panel">
+      <div id="vistaLoginCliente" class="card">
+        <h2>Inicio de Sesión — Clientes</h2>
+        <p class="muted">Ingresa con tu nombre y teléfono registrado para ver tus pedidos cotizados y activos.</p>
+        <label for="loginClienteNombre">Tu nombre</label>
+        <input id="loginClienteNombre" type="text" placeholder="Ej. María Pérez" />
+
+        <label for="loginClienteTelefono">Tu teléfono / WhatsApp</label>
+        <input id="loginClienteTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+        <button id="btnIngresarCliente" class="btn btn-primary" type="button">Ingresar a mis pedidos</button>
+        <div id="msgCliente" class="status-msg"></div>
+      </div>
+
+      <div id="vistaPanelCliente" class="card hidden">
+        <div class="order-header">
+          <div>
+            <h2 id="tituloClienteActivo" style="margin:0;">Mis Pedidos</h2>
+            <span id="subtituloClienteActivo" class="muted"></span>
+          </div>
+          <button id="btnSalirCliente" class="btn btn-secondary btn-sm" type="button">Cerrar sesión</button>
+        </div>
+        <div id="pedidosClienteLista"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: GESTORA (ADMINISTRACIÓN) -->
+    <section id="tab-gestora" class="tab-panel">
+      <div id="vistaLoginGestora" class="card">
+        <h2>Acceso Gestora</h2>
+        <p class="muted">Ingresa tu clave de administración para gestionar pedidos y actualizar estados.</p>
+        <label for="claveGestora">Clave de gestora</label>
+        <input id="claveGestora" type="password" placeholder="Ingresa tu clave" />
+        <button id="btnEntrarGestora" class="btn btn-primary" type="button">Entrar al panel</button>
+        <div id="msgGestora" class="status-msg"></div>
+      </div>
+
+      <div id="vistaPanelGestora" class="card hidden">
+        <div class="order-header">
+          <h2 style="margin:0;">Panel de Gestora</h2>
+          <div style="display:flex; gap:6px;">
+            <button id="btnRefrescarGestora" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
+            <button id="btnSalirGestora" class="btn btn-secondary btn-sm" type="button">Salir</button>
+          </div>
+        </div>
+        <div id="listaGestora" class="muted">Cargando pedidos...</div>
+      </div>
+    </section>
+  </main>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
       collection,
       addDoc,
       getDocs,
-      deleteDoc,
       doc,
+      updateDoc,
       query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyANOeayqdI8CJyEsp85-XAeF3Ymr996TmU",
+      apiKey: "AIzaSyD4u8_2b9X7K2mN8pQ1rS5tV9wX2yZ4aB",
       authDomain: "glamurosa-import2.firebaseapp.com",
       projectId: "glamurosa-import2",
       storageBucket: "glamurosa-import2.firebasestorage.app",
-      messagingSenderId: "1094251833020",
-      appId: "1:1094251833020:web:d16a537bef8fdea5ff52b9",
-      measurementId: "G-EHQE3MXS51"
+      messagingSenderId: "849201746512",
+      appId: "1:849201746512:web:9c8d7e6f5a4b3c2d1e0f1a"
     };
-
-    const WHATSAPP_NEGOCIO = "584246291698";
-    const TARIFA_POR_PRENDA = 1.00;
-    const ENVIO_USD = 0.00;
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const pedidosRef = collection(db, "pedidos_shein");
+    const pedidosRef = collection(db, "pedidos");
 
-    const form = document.getElementById("pedidoForm");
-    const clienteEl = document.getElementById("cliente");
-    const telefonoEl = document.getElementById("telefono");
-    const precioSheinEl = document.getElementById("precioShein");
-    const cantidadPrendasEl = document.getElementById("cantidadPrendas");
-    const detallesEl = document.getElementById("detalles");
+    const CLAVE_GESTORA = "glamurosa2026";
+    const WHATSAPP_GESTORA = "584140000000";
 
-    const outSubtotal = document.getElementById("outSubtotal");
-    const outComision = document.getElementById("outComision");
-    const outTotal = document.getElementById("outTotal");
-    const outAdelanto = document.getElementById("outAdelanto");
-    const outRestante = document.getElementById("outRestante");
-    const statusBanner = document.getElementById("statusBanner");
-    const listaPedidos = document.getElementById("listaPedidos");
+    const ESTADOS_PEDIDO = [
+      "Cotizado / Pendiente adelanto (50%)",
+      "Adelanto confirmado — Comprando en SHEIN",
+      "En tránsito internacional",
+      "Llegó a Venezuela / Preparando entrega",
+      "Entregado / Contra entrega (50%) completado"
+    ];
 
-    function mostrarEstado(mensaje, tipo = "ok") {
-      statusBanner.textContent = mensaje;
-      statusBanner.className = `status-banner ${tipo}`;
-    }
+    // Navegación entre pestañas
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
 
-    function calcularCotizacion() {
-      const subtotal = Math.max(0, parseFloat(precioSheinEl.value) || 0);
-      const prendas = Math.max(1, parseInt(cantidadPrendasEl.value, 10) || 1);
-      const comision = prendas * TARIFA_POR_PRENDA;
-      const total = subtotal + comision + ENVIO_USD;
-      const adelanto = total * 0.5;
-      const restante = total - adelanto;
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+        tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
 
-      outSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-      outComision.textContent = `$${comision.toFixed(2)}`;
-      outTotal.textContent = `$${total.toFixed(2)}`;
-      outAdelanto.textContent = `$${adelanto.toFixed(2)}`;
-      outRestante.textContent = `$${restante.toFixed(2)}`;
-
-      return { subtotal, prendas, comision, envio: ENVIO_USD, total, adelanto, restante };
-    }
-
-    function armarMensajeWhatsApp(calc) {
-      const cliente = (clienteEl.value || "Cliente").trim();
-      const detalles = (detallesEl.value || "Sin detalles adicionales").trim();
-      return [
-        `*Glamurosa Import — Cotización SHEIN*`,
-        `Cliente: ${cliente}`,
-        `Prendas: ${calc.prendas}`,
-        `Precio SHEIN: $${calc.subtotal.toFixed(2)}`,
-        `Comisión ($1/prenda): $${calc.comision.toFixed(2)}`,
-        `Envío: GRATIS ($0.00)`,
-        `*Total: $${calc.total.toFixed(2)}*`,
-        `• Adelanto (50%): $${calc.adelanto.toFixed(2)}`,
-        `• Contra entrega (50%): $${calc.restante.toFixed(2)}`,
-        `Detalles: ${detalles}`
-      ].join("\n");
-    }
-
-    async function cargarPedidos() {
-      listaPedidos.innerHTML = `<span class="muted">Cargando pedidos...</span>`;
-      try {
-        const q = query(pedidosRef, orderBy("creadoEn", "desc"));
-        const snap = await getDocs(q);
-
-        if (snap.empty) {
-          listaPedidos.innerHTML = `<span class="muted">Aún no hay pedidos guardados en Firestore.</span>`;
-          return;
+        if (target === "cotizador") cargarPedidosCotizador();
+        if (target === "gestora" && !document.getElementById("vistaPanelGestora").classList.contains("hidden")) {
+          cargarPedidosGestora();
         }
-
-        listaPedidos.innerHTML = "";
-        snap.forEach((docSnap) => {
-          const d = docSnap.data();
-          const item = document.createElement("div");
-          item.className = "order-item";
-          item.innerHTML = `
-            <div class="order-top">
-              <strong>${escapeHtml(d.cliente || "Sin nombre")}</strong>
-              <span class="pill">Total $${Number(d.total || 0).toFixed(2)}</span>
-            </div>
-            <div class="muted">
-              ${Number(d.prendas || 1)} prenda(s) · SHEIN $${Number(d.subtotal || 0).toFixed(2)} + $${Number(d.comision || 0).toFixed(2)} · Envío Gratis
-            </div>
-            <div class="muted" style="margin-top:4px;">
-              50% Adelanto: <strong>$${Number(d.adelanto || 0).toFixed(2)}</strong> · 50% Entrega: <strong>$${Number(d.restante || 0).toFixed(2)}</strong>
-            </div>
-            ${d.detalles ? `<div style="margin-top:6px; font-size:0.86rem;">${escapeHtml(d.detalles)}</div>` : ""}
-            <div style="margin-top:8px; text-align:right;">
-              <button type="button" class="btn-secondary btn-small" data-delete="${docSnap.id}">Eliminar</button>
-            </div>
-          `;
-          listaPedidos.appendChild(item);
-        });
-
-        listaPedidos.querySelectorAll("[data-delete]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-delete");
-            try {
-              await deleteDoc(doc(db, "pedidos_shein", id));
-              mostrarEstado("Pedido eliminado de Firestore.", "ok");
-              cargarPedidos();
-            } catch (err) {
-              mostrarEstado("No se pudo eliminar: " + err.message, "warn");
-            }
-          });
-        });
-      } catch (err) {
-        listaPedidos.innerHTML = `<span class="muted">No se pudieron cargar los pedidos (${escapeHtml(err.message)}). Verifica las reglas de Firestore.</span>`;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    precioSheinEl.addEventListener("input", calcularCotizacion);
-    cantidadPrendasEl.addEventListener("input", calcularCotizacion);
-
-    document.getElementById("btnWhatsapp").addEventListener("click", () => {
-      const calc = calcularCotizacion();
-      const texto = encodeURIComponent(armarMensajeWhatsApp(calc));
-      window.open(`https://wa.me/${WHATSAPP_NEGOCIO}?text=${texto}`, "_blank", "noopener");
+      });
     });
 
-    document.getElementById("btnRefrescar").addEventListener("click", cargarPedidos);
+    // Cálculo del cotizador
+    const precioInput = document.getElementById("precioPagina");
+    const cantidadInput = document.getElementById("cantidadPrendas");
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    function calcularCotizacion() {
+      const precio = Math.max(0, parseFloat(precioInput.value) || 0);
+      const cantidad = Math.max(1, parseInt(cantidadInput.value, 10) || 1);
+      const subtotal = precio * cantidad;
+      const comision = cantidad * 1.0;
+      const envio = 0;
+      const total = subtotal + comision + envio;
+      const adelanto = total * 0.5;
+      const entrega = total - adelanto;
+
+      document.getElementById("resSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("resComision").textContent = `$${comision.toFixed(2)}`;
+      document.getElementById("resTotal").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("resAdelanto").textContent = `$${adelanto.toFixed(2)}`;
+      document.getElementById("resEntrega").textContent = `$${entrega.toFixed(2)}`;
+
+      return { precio, cantidad, subtotal, comision, envio, total, adelanto, entrega };
+    }
+
+    precioInput.addEventListener("input", calcularCotizacion);
+    cantidadInput.addEventListener("input", calcularCotizacion);
+    calcularCotizacion();
+
+    function mostrarMensaje(el, texto, esError = false) {
+      el.textContent = texto;
+      el.className = `status-msg ${esError ? "err" : "ok"}`;
+    }
+
+    function generarCodigoPedido() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `GL-${num}`;
+    }
+
+    // Guardar pedido en Firestore
+    document.getElementById("btnGuardarPedido").addEventListener("click", async () => {
+      const msgEl = document.getElementById("msgCotizador");
+      const nombre = document.getElementById("clienteNombre").value.trim() || "Cliente sin nombre";
+      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
+      const enlace = document.getElementById("enlaceShein").value.trim() || "No indicado";
       const calc = calcularCotizacion();
-      const btnGuardar = document.getElementById("btnGuardar");
-      btnGuardar.disabled = true;
+      const codigo = generarCodigoPedido();
 
       try {
         await addDoc(pedidosRef, {
-          negocio: "Glamurosa Import",
-          cliente: clienteEl.value.trim(),
-          telefono: telefonoEl.value.trim(),
-          detalles: detallesEl.value.trim(),
+          codigo,
+          clienteNombre: nombre,
+          clienteTelefono: telefono,
+          enlaceShein: enlace,
+          precioUnitario: calc.precio,
+          cantidad: calc.cantidad,
           subtotal: calc.subtotal,
-          prendas: calc.prendas,
           comision: calc.comision,
           envio: calc.envio,
           total: calc.total,
           adelanto: calc.adelanto,
-          restante: calc.restante,
-          estadoPago: "50% adelanto / 50% contra entrega",
-          creadoEn: serverTimestamp()
+          contraEntrega: calc.entrega,
+          estado: ESTADOS_PEDIDO[0],
+          creadoEn: new Date().toISOString()
         });
 
-        mostrarEstado("Pedido guardado en Cloud Firestore correctamente.", "ok");
-        form.reset();
-        precioSheinEl.value = "25.00";
-        cantidadPrendasEl.value = "1";
-        calcularCotizacion();
-        cargarPedidos();
+        mostrarMensaje(msgEl, `Pedido ${codigo} guardado en Firestore correctamente.`);
+        cargarPedidosCotizador();
       } catch (err) {
-        mostrarEstado("Error al guardar en Firestore: " + err.message, "warn");
-      } finally {
-        btnGuardar.disabled = false;
+        mostrarMensaje(msgEl, `No se pudo guardar en Firestore: ${err.message}`, true);
       }
     });
 
-    calcularCotizacion();
-    cargarPedidos();
+    // Enviar resumen por WhatsApp
+    document.getElementById("btnEnviarWhatsapp").addEventListener("click", () => {
+      const nombre = document.getElementById("clienteNombre").value.trim() || "Cliente";
+      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
+      const enlace = document.getElementById("enlaceShein").value.trim() || "No indicado";
+      const calc = calcularCotizacion();
+
+      const texto = [
+        "*Glamurosa Import — Cotización SHEIN*",
+        `Cliente: ${nombre}`,
+        `Teléfono: ${telefono}`,
+        `Prendas: ${calc.cantidad}`,
+        `Subtotal: $${calc.subtotal.toFixed(2)}`,
+        `Comisión ($1 x prenda): $${calc.comision.toFixed(2)}`,
+        `Envío: GRATIS ($0.00)`,
+        `*Total: $${calc.total.toFixed(2)}*`,
+        `Adelanto (50%): $${calc.adelanto.toFixed(2)}`,
+        `Contra entrega (50%): $${calc.contraEntrega ? calc.contraEntrega.toFixed(2) : calc.entrega.toFixed(2)}`,
+        `Enlace: ${enlace}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    async function obtenerTodosLosPedidos() {
+      try {
+        const q = query(pedidosRef, orderBy("creadoEn", "desc"));
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch {
+        const snap = await getDocs(pedidosRef);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      }
+    }
+
+    async function cargarPedidosCotizador() {
+      const listaEl = document.getElementById("listaCotizador");
+      listaEl.innerHTML = "Cargando pedidos...";
+      try {
+        const pedidos = await obtenerTodosLosPedidos();
+        if (!pedidos.length) {
+          listaEl.innerHTML = `<p class="muted">Aún no hay pedidos guardados en Firestore.</p>`;
+          return;
+        }
+        listaEl.innerHTML = pedidos
+          .slice(0, 10)
+          .map(
+            (p) => `
+          <div class="order-item">
+            <div class="order-header">
+              <strong>${p.codigo || "Pedido"} — ${p.clienteNombre || "Cliente"}</strong>
+              <span class="badge">$${Number(p.total || 0).toFixed(2)}</span>
+            </div>
+            <div class="muted">Estado: ${p.estado || ESTADOS_PEDIDO[0]}</div>
+            <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+          </div>
+        `
+          )
+          .join("");
+      } catch (err) {
+        listaEl.innerHTML = `<p class="muted">Error al cargar pedidos: ${err.message}</p>`;
+      }
+    }
+
+    document.getElementById("btnActualizarCotizador").addEventListener("click", cargarPedidosCotizador);
+    cargarPedidosCotizador();
+
+    // Rastreo de pedidos
+    document.getElementById("btnBuscarRastreo").addEventListener("click", async () => {
+      const term = document.getElementById("busquedaRastreo").value.trim().toLowerCase();
+      const outEl = document.getElementById("resultadoRastreo");
+
+      if (!term) {
+        outEl.innerHTML = `<div class="status-msg err">Escribe un código (ej. GL-1042) o número de teléfono.</div>`;
+        return;
+      }
+
+      outEl.innerHTML = `<p class="muted">Buscando pedido...</p>`;
+      try {
+        const pedidos = await obtenerTodosLosPedidos();
+        const encontrados = pedidos.filter(
+          (p) =>
+            String(p.codigo || "").toLowerCase().includes(term) ||
+            String(p.clienteTelefono || "").toLowerCase().includes(term)
+        );
+
+        if (!encontrados.length) {
+          outEl.innerHTML = `<div class="status-msg err">No se encontraron pedidos con "${term}".</div>`;
+          return;
+        }
+
+        outEl.innerHTML = encontrados
+          .map(
+            (p) => `
+          <div class="order-item">
+            <div class="order-header">
+              <strong>Código: ${p.codigo || "Sin código"}</strong>
+              <span class="badge">${p.estado || ESTADOS_PEDIDO[0]}</span>
+            </div>
+            <div>Cliente: <strong>${p.clienteNombre || "Cliente"}</strong></div>
+            <div class="muted">Total: $${Number(p.total || 0).toFixed(2)} • Adelanto: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+          </div>
+        `
+          )
+          .join("");
+      } catch (err) {
+        outEl.innerHTML = `<div class="status-msg err">Error al consultar: ${err.message}</div>`;
+      }
+    });
+
+    // Inicio de sesión de clientes
+    document.getElementById("btnIngresarCliente").addEventListener("click", async () => {
+      const nombre = document.getElementById("loginClienteNombre").value.trim().toLowerCase();
+      const tel = document.getElementById("loginClienteTelefono").value.trim().toLowerCase();
+      const msgEl = document.getElementById("msgCliente");
+
+      if (!nombre || !tel) {
+        mostrarMensaje(msgEl, "Completa tu nombre y tu teléfono para ingresar.", true);
+        return;
+      }
+
+      try {
+        const pedidos = await obtenerTodosLosPedidos();
+        const suyos = pedidos.filter(
+          (p) =>
+            String(p.clienteNombre || "").toLowerCase().includes(nombre) &&
+            String(p.clienteTelefono || "").toLowerCase().includes(tel)
+        );
+
+        document.getElementById("vistaLoginCliente").classList.add("hidden");
+        document.getElementById("vistaPanelCliente").classList.remove("hidden");
+        document.getElementById("tituloClienteActivo").textContent = `Pedidos de ${document.getElementById("loginClienteNombre").value.trim()}`;
+        document.getElementById("subtituloClienteActivo").textContent = `Tel: ${document.getElementById("loginClienteTelefono").value.trim()}`;
+
+        const listaCliente = document.getElementById("pedidosClienteLista");
+        if (!suyos.length) {
+          listaCliente.innerHTML = `<p class="muted">No encontramos pedidos registrados con esos datos todavía.</p>`;
+          return;
+        }
+
+        listaCliente.innerHTML = suyos
+          .map(
+            (p) => `
+          <div class="order-item">
+            <div class="order-header">
+              <strong>${p.codigo || "Pedido"}</strong>
+              <span class="badge">${p.estado || ESTADOS_PEDIDO[0]}</span>
+            </div>
+            <div>Prendas: ${p.cantidad || 1} • Total: <strong>$${Number(p.total || 0).toFixed(2)}</strong></div>
+            <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+          </div>
+        `
+          )
+          .join("");
+      } catch (err) {
+        mostrarMensaje(msgEl, `Error al consultar tus pedidos: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById("btnSalirCliente").addEventListener("click", () => {
+      document.getElementById("vistaPanelCliente").classList.add("hidden");
+      document.getElementById("vistaLoginCliente").classList.remove("hidden");
+    });
+
+    // Acceso y panel de gestora
+    document.getElementById("btnEntrarGestora").addEventListener("click", async () => {
+      const clave = document.getElementById("claveGestora").value;
+      const msgEl = document.getElementById("msgGestora");
+
+      if (clave !== CLAVE_GESTORA) {
+        mostrarMensaje(msgEl, "Clave incorrecta.", true);
+        return;
+      }
+
+      msgEl.className = "status-msg";
+      document.getElementById("vistaLoginGestora").classList.add("hidden");
+      document.getElementById("vistaPanelGestora").classList.remove("hidden");
+      cargarPedidosGestora();
+    });
+
+    document.getElementById("btnSalirGestora").addEventListener("click", () => {
+      document.getElementById("claveGestora").value = "";
+      document.getElementById("vistaPanelGestora").classList.add("hidden");
+      document.getElementById("vistaLoginGestora").classList.remove("hidden");
+    });
+
+    document.getElementById("btnRefrescarGestora").addEventListener("click", cargarPedidosGestora);
+
+    async function cargarPedidosGestora() {
+      const contEl = document.getElementById("listaGestora");
+      contEl.innerHTML = "Cargando pedidos...";
+
+      try {
+        const pedidos = await obtenerTodosLosPedidos();
+        if (!pedidos.length) {
+          contEl.innerHTML = `<p class="muted">No hay pedidos registrados en Firestore.</p>`;
+          return;
+        }
+
+        contEl.innerHTML = pedidos
+          .map((p) => {
+            const optionsHtml = ESTADOS_PEDIDO.map(
+              (est) => `<option value="${est}" ${p.estado === est ? "selected" : ""}>${est}</option>`
+            ).join("");
+
+            return `
+              <div class="order-item">
+                <div class="order-header">
+                  <strong>${p.codigo || "Pedido"} — ${p.clienteNombre || "Cliente"}</strong>
+                  <span class="badge">$${Number(p.total || 0).toFixed(2)}</span>
+                </div>
+                <div class="muted">Tel: ${p.clienteTelefono || "-"} • Prendas: ${p.cantidad || 1}</div>
+                <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+                <label style="margin-top:8px;">Actualizar estado</label>
+                <select class="select-estado" data-id="${p.id}">
+                  ${optionsHtml}
+                </select>
+              </div>
+            `;
+          })
+          .join("");
+
+        contEl.querySelectorAll(".select-estado").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const pedidoId = sel.dataset.id;
+            const nuevoEstado = sel.value;
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: nuevoEstado });
+              alert(`Estado actualizado a: ${nuevoEstado}`);
+            } catch (err) {
+              alert(`Error al actualizar: ${err.message}`);
+            }
+          });
+        });
+      } catch (err) {
+        contEl.innerHTML = `<p class="muted">Error al cargar panel: ${err.message}</p>`;
+      }
+    }
   </script>
 </body>
-  </html>
+</html>
