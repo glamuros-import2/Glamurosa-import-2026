@@ -335,6 +335,24 @@
       font-weight: 600;
     }
 
+    .pago-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .pago-info-metodos {
+      background: var(--bg);
+      border: 1px dashed #c4b5fd;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
     .muted {
       color: var(--muted);
       font-size: 0.86rem;
@@ -468,9 +486,10 @@
         </div>
       </div>
 
-      <!-- MIS PEDIDOS / RASTREO RÁPIDO -->
+      <!-- MIS PEDIDOS / CONFIRMACIÓN Y PAGO EN APP -->
       <div id="seccionMisPedidos" class="card">
         <h2>Mis pedidos y rastreo</h2>
+        <p class="muted" style="margin-top:0;">Confirma tu pedido y reporta tu pago directamente aquí; al enviar, podrás notificar a la gestora por WhatsApp.</p>
         <div id="listaPedidosCliente" class="muted">Aún no tienes pedidos registrados.</div>
       </div>
     </section>
@@ -596,7 +615,8 @@
 
     const ESTADOS_PEDIDO = [
       "Cotizado / Pendiente confirmación",
-      "Cotización confirmada — Pendiente adelanto (50%)",
+      "Pedido confirmado por cliente — Pendiente adelanto (50%)",
+      "Pago reportado (50%) — Verificando gestora",
       "Adelanto confirmado — Comprando en SHEIN",
       "En tránsito internacional",
       "Llegó a Venezuela / Preparando entrega",
@@ -620,32 +640,7 @@
 
     function mostrarMensaje(el, texto, esError = false) {
       el.textContent = texto;
-      el.className = `status-msg ${esError ? "err" : "ok"}`;
-    }
-
-    // Cambiar modo Login / Registro en pantalla inicial
-    const btnModoLogin = document.getElementById("btnModoLogin");
-    const btnModoRegistro = document.getElementById("btnModoRegistro");
-    const formLogin = document.getElementById("formLogin");
-    const formRegistro = document.getElementById("formRegistro");
-
-    btnModoLogin.addEventListener("click", () => {
-      btnModoLogin.classList.add("active");
-      btnModoRegistro.classList.remove("active");
-      formLogin.classList.remove("hidden");
-      formRegistro.classList.add("hidden");
-    });
-
-    btnModoRegistro.addEventListener("click", () => {
-      btnModoRegistro.classList.add("active");
-      btnModoLogin.classList.remove("active");
-      formRegistro.classList.remove("hidden");
-      formLogin.classList.add("hidden");
-    });
-
-    async function entrarATienda(cliente) {
-      clienteActual = cliente;
-      document.getElementById("bienvenidaUsuario").textContent = `Hola, ${cliente.nombre}`;
+      el.className = `status-msg ${esError ? "err" : "ok"}`; }  function abrirWhatsappGestora(mensaje) { const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(mensaje)}`; window.open(url, "_blank", "noopener,noreferrer"); }  // Cambiar modo Login / Registro en pantalla inicial const btnModoLogin = document.getElementById("btnModoLogin"); const btnModoRegistro = document.getElementById("btnModoRegistro"); const formLogin = document.getElementById("formLogin"); const formRegistro = document.getElementById("formRegistro");  btnModoLogin.addEventListener("click", () => { btnModoLogin.classList.add("active"); btnModoRegistro.classList.remove("active"); formLogin.classList.remove("hidden"); formRegistro.classList.add("hidden"); });  btnModoRegistro.addEventListener("click", () => { btnModoRegistro.classList.add("active"); btnModoLogin.classList.remove("active"); formRegistro.classList.remove("hidden"); formLogin.classList.add("hidden"); });  async function entrarATienda(cliente) { clienteActual = cliente; document.getElementById("bienvenidaUsuario").textContent = `Hola, ${cliente.nombre}`;
       document.getElementById("subtituloUsuario").textContent =
         `${cliente.telefono}${cliente.ciudad ? ` • ${cliente.ciudad}` : ""}`;
       document.getElementById("cotNombre").value = cliente.nombre || "";
@@ -765,214 +760,12 @@
             const estadoActual = p.estado || ESTADOS_PEDIDO[0];
             const estaConfirmada =
               estadoActual.toLowerCase().includes("confirmada") ||
-              estadoActual.toLowerCase().includes("adelanto confirmado");
+              estadoActual.toLowerCase().includes("confirmado") ||
+              estadoActual.toLowerCase().includes("pago reportado");
+
+            const adelantoMonto = Number(p.adelanto || 0).toFixed(2);
+            const contraMonto = Number(p.contraEntrega || 0).toFixed(2);
+            const totalMonto = Number(p.total || 0).toFixed(2);
 
             return `
-              <div class="order-item ${estaConfirmada ? "confirmada" : ""}">
-                <div class="order-header">
-                  <strong>${p.codigo || "Pedido"}</strong>
-                  <span class="${estaConfirmada ? "badge-confirmada" : "badge"}">${
-                    estaConfirmada ? "Cotización confirmada" : estadoActual
-                  }</span>
-                </div>
-                <div class="muted">Estado actual: ${estadoActual}</div>
-                <div>Prendas: ${p.cantidad || 1} • Total: <strong>$${Number(p.total || 0).toFixed(2)}</strong></div>
-                <div class="muted">Adelanto 50%: <strong>$${Number(p.adelanto || 0).toFixed(2)}</strong> • Contra entrega 50%: <strong>$${Number(p.contraEntrega || 0).toFixed(2)}</strong></div>
-                ${
-                  estaConfirmada
-                    ? `<div class="aviso-confirmada">¡Tu cotización ya fue confirmada! Adelanto (50%): $${Number(p.adelanto || 0).toFixed(2)}.</div>`
-                    : ""
-                }
-              </div>
-            `;
-          })
-          .join("");
-      } catch (err) {
-        cont.innerHTML = `<p class="muted">No se pudieron cargar tus pedidos: ${err.message}</p>`;
-      }
-    }
-
-    // Cálculo de cotización
-    const precioEl = document.getElementById("cotPrecio");
-    const cantidadEl = document.getElementById("cotCantidad");
-
-    function calcularCotizacion() {
-      const precio = Math.max(0, parseFloat(precioEl.value) || 0);
-      const cantidad = Math.max(1, parseInt(cantidadEl.value, 10) || 1);
-      const subtotal = precio * cantidad;
-      const comision = cantidad * 1.0;
-      const envio = 0;
-      const total = subtotal + comision + envio;
-      const adelanto = total * 0.5;
-      const entrega = total - adelanto;
-
-      document.getElementById("resSubtotal").textContent = `$${subtotal.toFixed(2)}`;
-      document.getElementById("resComision").textContent = `$${comision.toFixed(2)}`;
-      document.getElementById("resTotal").textContent = `$${total.toFixed(2)}`;
-      document.getElementById("resAdelanto").textContent = `$${adelanto.toFixed(2)}`;
-      document.getElementById("resEntrega").textContent = `$${entrega.toFixed(2)}`;
-
-      return { precio, cantidad, subtotal, comision, envio, total, adelanto, entrega };
-    }
-
-    precioEl.addEventListener("input", calcularCotizacion);
-    cantidadEl.addEventListener("input", calcularCotizacion);
-    calcularCotizacion();
-
-    function generarCodigo() {
-      return `GL-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
-
-    document.getElementById("btnGuardarCotizacion").addEventListener("click", async () => {
-      const msgEl = document.getElementById("msgCotizador");
-      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
-      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
-      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
-      const calc = calcularCotizacion();
-      const codigo = generarCodigo();
-
-      try {
-        await addDoc(pedidosRef, {
-          codigo,
-          clienteNombre: nombre,
-          clienteTelefono: telefono,
-          enlaceShein: enlace,
-          precioUnitario: calc.precio,
-          cantidad: calc.cantidad,
-          subtotal: calc.subtotal,
-          comision: calc.comision,
-          envio: calc.envio,
-          total: calc.total,
-          adelanto: calc.adelanto,
-          contraEntrega: calc.entrega,
-          estado: ESTADOS_PEDIDO[0],
-          creadoEn: new Date().toISOString()
-        });
-
-        mostrarMensaje(msgEl, `Pedido ${codigo} guardado correctamente. Puedes verlo en "Mis pedidos".`);
-      } catch (err) {
-        mostrarMensaje(msgEl, `Error al guardar el pedido: ${err.message}`, true);
-      }
-    });
-
-    document.getElementById("btnWhatsappCotizacion").addEventListener("click", () => {
-      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
-      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
-      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
-      const calc = calcularCotizacion();
-
-      const texto = [
-        "*Glamurosa Import — Nuevo Pedido SHEIN*",
-        `Cliente: ${nombre}`,
-        `Teléfono: ${telefono}`,
-        `Prendas: ${calc.cantidad}`,
-        `Subtotal: $${calc.subtotal.toFixed(2)}`,
-        `Comisión ($1 x prenda): $${calc.comision.toFixed(2)}`,
-        `Envío: GRATIS ($0.00)`,
-        `*Total: $${calc.total.toFixed(2)}*`,
-        `Adelanto (50%): $${calc.adelanto.toFixed(2)}`,
-        `Contra entrega (50%): $${calc.entrega.toFixed(2)}`,
-        `Enlace: ${enlace}`
-      ].join("\n");
-
-      const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(texto)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-
-    // Gestora
-    document.getElementById("btnAbrirGestoraDiscreto").addEventListener("click", () => {
-      document.getElementById("panelGestoraCard").classList.add("hidden");
-      document.getElementById("loginGestoraCard").classList.remove("hidden");
-      mostrarPantalla("gestora");
-    });
-
-    document.getElementById("btnVolverAccesoDesdeGestora").addEventListener("click", () => mostrarPantalla("acceso"));
-
-    document.getElementById("btnEntrarGestora").addEventListener("click", () => {
-      const clave = document.getElementById("claveGestora").value;
-      const msgEl = document.getElementById("msgGestora");
-      if (clave !== CLAVE_GESTORA) {
-        mostrarMensaje(msgEl, "Clave incorrecta.", true);
-        return;
-      }
-      msgEl.className = "status-msg";
-      document.getElementById("loginGestoraCard").classList.add("hidden");
-      document.getElementById("panelGestoraCard").classList.remove("hidden");
-      cargarPedidosGestora();
-    });
-
-    document.getElementById("btnSalirGestora").addEventListener("click", () => {
-      document.getElementById("claveGestora").value = "";
-      mostrarPantalla("acceso");
-    });
-
-    document.getElementById("btnRefrescarGestora").addEventListener("click", cargarPedidosGestora);
-
-    async function cargarPedidosGestora() {
-      const cont = document.getElementById("listaGestora");
-      cont.innerHTML = "Cargando pedidos...";
-
-      try {
-        const pedidos = await obtenerPedidos();
-        if (!pedidos.length) {
-          cont.innerHTML = `<p class="muted">No hay pedidos registrados en Firestore.</p>`;
-          return;
-        }
-
-        cont.innerHTML = pedidos
-          .map((p) => {
-            const optionsHtml = ESTADOS_PEDIDO.map(
-              (est) => `<option value="${est}" ${p.estado === est ? "selected" : ""}>${est}</option>`
-            ).join("");
-
-            return `
-              <div class="order-item">
-                <div class="order-header">
-                  <strong>${p.codigo || "Pedido"} — ${p.clienteNombre || "Cliente"}</strong>
-                  <span class="badge">$${Number(p.total || 0).toFixed(2)}</span>
-                </div>
-                <div class="muted">Tel: ${p.clienteTelefono || "-"} • Prendas: ${p.cantidad || 1}</div>
-                <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
-                <button class="btn btn-primary btn-confirmar-cot" data-id="${p.id}" type="button">Confirmar cotización</button>
-                <label style="margin-top:8px;">Actualizar estado</label>
-                <select class="select-estado" data-id="${p.id}">
-                  ${optionsHtml}
-                </select>
-              </div>
-            `;
-          })
-          .join("");
-
-        cont.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const pedidoId = btn.dataset.id;
-            try {
-              await updateDoc(doc(db, "pedidos", pedidoId), {
-                estado: "Cotización confirmada — Pendiente adelanto (50%)"
-              });
-              alert("Cotización confirmada.");
-              cargarPedidosGestora();
-            } catch (err) {
-              alert(`Error al confirmar: ${err.message}`);
-            }
-          });
-        });
-
-        cont.querySelectorAll(".select-estado").forEach((sel) => {
-          sel.addEventListener("change", async () => {
-            const pedidoId = sel.dataset.id;
-            try {
-              await updateDoc(doc(db, "pedidos", pedidoId), { estado: sel.value });
-              alert(`Estado actualizado a: ${sel.value}`);
-            } catch (err) {
-              alert(`Error al actualizar: ${err.message}`);
-            }
-          });
-        });
-      } catch (err) {
-        cont.innerHTML = `<p class="muted">Error al cargar panel: ${err.message}</p>`;
-      }
-    }
-  </script>
-</body>
-</html>
+              <div class="order-
