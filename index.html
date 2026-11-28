@@ -861,7 +861,7 @@
                 <div class="pago-box">
                   <div class="pago-info-metodos">
                     <strong>Confirmar pedido y realizar pago (50% adelanto = $${adelantoMonto})</strong><br/>
-                    Métodos: Banco Mercantil / Pago Móvil, Zinli o Binance.
+                    Métodos: Banco de Venezuela / Pago Móvil, Zinli o Binance.
                   </div>
 
                   <button class="btn btn-primary btn-confirmar-cliente" data-id="${p.id}" data-codigo="${p.codigo || ""}" data-cliente="${p.clienteNombre || clienteActual.nombre}" data-total="${totalMonto}" data-adelanto="${adelantoMonto}" type="button">
@@ -870,7 +870,7 @@
 
                   <label style="margin-top:10px;">Método de pago</label>
                   <select class="sel-metodo-pago" data-id="${p.id}">
-                    <option value="Pago Móvil / Banco Mercantil">Pago Móvil / Banco Mercantil</option>
+                    <option value="Pago Móvil / Banco de Venezuela">Pago Móvil / Banco de Venezuela</option>
                     <option value="Zinli">Zinli</option>
                     <option value="Binance">Binance</option>
                   </select>
@@ -933,7 +933,7 @@
             const nombreCliente = btn.dataset.cliente || clienteActual?.nombre || "Clienta";
             const totalStr = btn.dataset.total || "0.00";
 
-            const metodo = cont.querySelector(`.sel-metodo-pago[data-id="${pedidoId}"]`)?.value || "Pago Móvil";
+            const metodo = cont.querySelector(`.sel-metodo-pago[data-id="${pedidoId}"]`)?.value || "Pago Móvil / Banco de Venezuela";
             const monto = cont.querySelector(`.inp-monto-pago[data-id="${pedidoId}"]`)?.value || "0.00";
             const referencia = cont.querySelector(`.inp-ref-pago[data-id="${pedidoId}"]`)?.value.trim() || "";
 
