@@ -640,7 +640,37 @@
 
     function mostrarMensaje(el, texto, esError = false) {
       el.textContent = texto;
-      el.className = `status-msg ${esError ? "err" : "ok"}`; }  function abrirWhatsappGestora(mensaje) { const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(mensaje)}`; window.open(url, "_blank", "noopener,noreferrer"); }  // Cambiar modo Login / Registro en pantalla inicial const btnModoLogin = document.getElementById("btnModoLogin"); const btnModoRegistro = document.getElementById("btnModoRegistro"); const formLogin = document.getElementById("formLogin"); const formRegistro = document.getElementById("formRegistro");  btnModoLogin.addEventListener("click", () => { btnModoLogin.classList.add("active"); btnModoRegistro.classList.remove("active"); formLogin.classList.remove("hidden"); formRegistro.classList.add("hidden"); });  btnModoRegistro.addEventListener("click", () => { btnModoRegistro.classList.add("active"); btnModoLogin.classList.remove("active"); formRegistro.classList.remove("hidden"); formLogin.classList.add("hidden"); });  async function entrarATienda(cliente) { clienteActual = cliente; document.getElementById("bienvenidaUsuario").textContent = `Hola, ${cliente.nombre}`;
+      el.className = `status-msg ${esError ? "err" : "ok"}`;
+    }
+
+    function abrirWhatsappGestora(mensaje) {
+      const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Cambiar modo Login / Registro en pantalla inicial
+    const btnModoLogin = document.getElementById("btnModoLogin");
+    const btnModoRegistro = document.getElementById("btnModoRegistro");
+    const formLogin = document.getElementById("formLogin");
+    const formRegistro = document.getElementById("formRegistro");
+
+    btnModoLogin.addEventListener("click", () => {
+      btnModoLogin.classList.add("active");
+      btnModoRegistro.classList.remove("active");
+      formLogin.classList.remove("hidden");
+      formRegistro.classList.add("hidden");
+    });
+
+    btnModoRegistro.addEventListener("click", () => {
+      btnModoRegistro.classList.add("active");
+      btnModoLogin.classList.remove("active");
+      formRegistro.classList.remove("hidden");
+      formLogin.classList.add("hidden");
+    });
+
+    async function entrarATienda(cliente) {
+      clienteActual = cliente;
+      document.getElementById("bienvenidaUsuario").textContent = `Hola, ${cliente.nombre}`;
       document.getElementById("subtituloUsuario").textContent =
         `${cliente.telefono}${cliente.ciudad ? ` • ${cliente.ciudad}` : ""}`;
       document.getElementById("cotNombre").value = cliente.nombre || "";
@@ -768,4 +798,331 @@
             const totalMonto = Number(p.total || 0).toFixed(2);
 
             return `
-              <div class="order-
+              <div class="order-item ${estaConfirmada ? "confirmada" : ""}">
+                <div class="order-header">
+                  <strong>${p.codigo || "Pedido"}</strong>
+                  <span class="${estaConfirmada ? "badge-confirmada" : "badge"}">${
+                    estaConfirmada ? "Confirmado / En proceso" : estadoActual
+                  }</span>
+                </div>
+                <div class="muted">Estado actual: ${estadoActual}</div>
+                <div>Prendas: ${p.cantidad || 1} • Total: <strong>$${totalMonto}</strong></div>
+                <div class="muted">Adelanto 50%: <strong>$${adelantoMonto}</strong> • Contra entrega 50%: <strong>$${contraMonto}</strong></div>
+                ${
+                  estaConfirmada
+                    ? `<div class="aviso-confirmada">¡Pedido confirmado! Adelanto (50%): $${adelantoMonto} • Contra entrega (50%): $${contraMonto}.</div>`
+                    : ""
+                }
+                ${
+                  p.pagoReportado
+                    ? `<div class="aviso-confirmada">Pago reportado: $${Number(p.pagoReportado.monto || 0).toFixed(2)} vía ${p.pagoReportado.metodo || ""} (Ref: ${p.pagoReportado.referencia || "-"})</div>`
+                    : ""
+                }
+
+                <div class="pago-box">
+                  <div class="pago-info-metodos">
+                    <strong>Confirmar pedido y realizar pago (50% adelanto = $${adelantoMonto})</strong><br/>
+                    Métodos: Banco Mercantil / Pago Móvil, Zinli o Binance.
+                  </div>
+
+                  <button class="btn btn-primary btn-confirmar-cliente" data-id="${p.id}" data-codigo="${p.codigo || ""}" data-cliente="${p.clienteNombre || clienteActual.nombre}" data-total="${totalMonto}" data-adelanto="${adelantoMonto}" type="button">
+                    1. Confirmar pedido y avisar a gestora
+                  </button>
+
+                  <label style="margin-top:10px;">Método de pago</label>
+                  <select class="sel-metodo-pago" data-id="${p.id}">
+                    <option value="Pago Móvil / Banco Mercantil">Pago Móvil / Banco Mercantil</option>
+                    <option value="Zinli">Zinli</option>
+                    <option value="Binance">Binance</option>
+                  </select>
+
+                  <div class="row-2">
+                    <div>
+                      <label>Monto pagado ($ USD)</label>
+                      <input class="inp-monto-pago" data-id="${p.id}" type="number" step="0.01" min="0" value="${adelantoMonto}" />
+                    </div>
+                    <div>
+                      <label>Referencia / Comprobante</label>
+                      <input class="inp-ref-pago" data-id="${p.id}" type="text" placeholder="Ej. 00123456" value="${p.pagoReportado?.referencia || ""}" />
+                    </div>
+                  </div>
+
+                  <button class="btn btn-whatsapp btn-reportar-pago" data-id="${p.id}" data-codigo="${p.codigo || ""}" data-cliente="${p.clienteNombre || clienteActual.nombre}" data-total="${totalMonto}" type="button">
+                    2. Registrar pago en app y notificar
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        cont.querySelectorAll(".btn-confirmar-cliente").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const pedidoId = btn.dataset.id;
+            const codigo = btn.dataset.codigo || "Pedido";
+            const nombreCliente = btn.dataset.cliente || clienteActual?.nombre || "Clienta";
+            const totalStr = btn.dataset.total || "0.00";
+            const adelantoStr = btn.dataset.adelanto || "0.00";
+            const nuevoEstado = "Pedido confirmado por cliente — Pendiente adelanto (50%)";
+
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), {
+                estado: nuevoEstado,
+                confirmadoPorClienteEn: new Date().toISOString()
+              });
+
+              const msgAviso = [
+                "*Glamurosa Import — ¡Cliente confirmó su pedido!*",
+                `Pedido: *${codigo}*`,
+                `Cliente: ${nombreCliente}`,
+                `Total: $${totalStr}`,
+                `Adelanto (50%): $${adelantoStr}`
+              ].join("\n");
+
+              abrirWhatsappGestora(msgAviso);
+              await cargarPedidosCliente();
+            } catch (err) {
+              alert(`No se pudo confirmar el pedido: ${err.message}`);
+            }
+          });
+        });
+
+        cont.querySelectorAll(".btn-reportar-pago").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const pedidoId = btn.dataset.id;
+            const codigo = btn.dataset.codigo || "Pedido";
+            const nombreCliente = btn.dataset.cliente || clienteActual?.nombre || "Clienta";
+            const totalStr = btn.dataset.total || "0.00";
+
+            const metodo = cont.querySelector(`.sel-metodo-pago[data-id="${pedidoId}"]`)?.value || "Pago Móvil";
+            const monto = cont.querySelector(`.inp-monto-pago[data-id="${pedidoId}"]`)?.value || "0.00";
+            const referencia = cont.querySelector(`.inp-ref-pago[data-id="${pedidoId}"]`)?.value.trim() || "";
+
+            if (!referencia) {
+              alert("Por favor escribe el número de referencia o comprobante del pago.");
+              return;
+            }
+
+            const datosPago = {
+              metodo,
+              monto: Number(monto) || 0,
+              referencia,
+              reportadoEn: new Date().toISOString()
+            };
+
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), {
+                estado: "Pago reportado (50%) — Verificando gestora",
+                pagoReportado: datosPago
+              });
+
+              const msgPago = [
+                "*Glamurosa Import — ¡Nuevo Pago Reportado en App!*",
+                `Pedido: *${codigo}*`,
+                `Cliente: ${nombreCliente}`,
+                `Total pedido: $${totalStr}`,
+                `Monto pagado: *$${Number(monto).toFixed(2)}*`,
+                `Método: ${metodo}`,
+                `Referencia: *${referencia}*`
+              ].join("\n");
+
+              abrirWhatsappGestora(msgPago);
+              await cargarPedidosCliente();
+            } catch (err) {
+              alert(`No se pudo registrar el pago: ${err.message}`);
+            }
+          });
+        });
+      } catch (err) {
+        cont.innerHTML = `<p class="muted">No se pudieron cargar tus pedidos: ${err.message}</p>`;
+      }
+    }
+
+    // Cálculo de cotización
+    const precioEl = document.getElementById("cotPrecio");
+    const cantidadEl = document.getElementById("cotCantidad");
+
+    function calcularCotizacion() {
+      const precio = Math.max(0, parseFloat(precioEl.value) || 0);
+      const cantidad = Math.max(1, parseInt(cantidadEl.value, 10) || 1);
+      const subtotal = precio * cantidad;
+      const comision = cantidad * 1.0;
+      const envio = 0;
+      const total = subtotal + comision + envio;
+      const adelanto = total * 0.5;
+      const entrega = total - adelanto;
+
+      document.getElementById("resSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("resComision").textContent = `$${comision.toFixed(2)}`;
+      document.getElementById("resTotal").textContent = `$${total.toFixed(2)}`;
+      document.getElementById("resAdelanto").textContent = `$${adelanto.toFixed(2)}`;
+      document.getElementById("resEntrega").textContent = `$${entrega.toFixed(2)}`;
+
+      return { precio, cantidad, subtotal, comision, envio, total, adelanto, entrega };
+    }
+
+    precioEl.addEventListener("input", calcularCotizacion);
+    cantidadEl.addEventListener("input", calcularCotizacion);
+    calcularCotizacion();
+
+    function generarCodigo() {
+      return `GL-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    document.getElementById("btnGuardarCotizacion").addEventListener("click", async () => {
+      const msgEl = document.getElementById("msgCotizador");
+      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
+      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
+      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
+      const calc = calcularCotizacion();
+      const codigo = generarCodigo();
+
+      try {
+        await addDoc(pedidosRef, {
+          codigo,
+          clienteNombre: nombre,
+          clienteTelefono: telefono,
+          enlaceShein: enlace,
+          precioUnitario: calc.precio,
+          cantidad: calc.cantidad,
+          subtotal: calc.subtotal,
+          comision: calc.comision,
+          envio: calc.envio,
+          total: calc.total,
+          adelanto: calc.adelanto,
+          contraEntrega: calc.entrega,
+          estado: ESTADOS_PEDIDO[0],
+          creadoEn: new Date().toISOString()
+        });
+
+        mostrarMensaje(msgEl, `Pedido ${codigo} guardado correctamente. Puedes verlo y confirmarlo en "Mis pedidos".`);
+      } catch (err) {
+        mostrarMensaje(msgEl, `Error al guardar el pedido: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById("btnWhatsappCotizacion").addEventListener("click", () => {
+      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
+      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
+      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
+      const calc = calcularCotizacion();
+
+      const texto = [
+        "*Glamurosa Import — Nuevo Pedido SHEIN*",
+        `Cliente: ${nombre}`,
+        `Teléfono: ${telefono}`,
+        `Prendas: ${calc.cantidad}`,
+        `Subtotal: $${calc.subtotal.toFixed(2)}`,
+        `Comisión ($1 x prenda): $${calc.comision.toFixed(2)}`,
+        `Envío: GRATIS ($0.00)`,
+        `*Total: $${calc.total.toFixed(2)}*`,
+        `Adelanto (50%): $${calc.adelanto.toFixed(2)}`,
+        `Contra entrega (50%): $${calc.entrega.toFixed(2)}`,
+        `Enlace: ${enlace}`
+      ].join("\n");
+
+      abrirWhatsappGestora(texto);
+    });
+
+    // Gestora
+    document.getElementById("btnAbrirGestoraDiscreto").addEventListener("click", () => {
+      document.getElementById("panelGestoraCard").classList.add("hidden");
+      document.getElementById("loginGestoraCard").classList.remove("hidden");
+      mostrarPantalla("gestora");
+    });
+
+    document.getElementById("btnVolverAccesoDesdeGestora").addEventListener("click", () => mostrarPantalla("acceso"));
+
+    document.getElementById("btnEntrarGestora").addEventListener("click", () => {
+      const clave = document.getElementById("claveGestora").value;
+      const msgEl = document.getElementById("msgGestora");
+      if (clave !== CLAVE_GESTORA) {
+        mostrarMensaje(msgEl, "Clave incorrecta.", true);
+        return;
+      }
+      msgEl.className = "status-msg";
+      document.getElementById("loginGestoraCard").classList.add("hidden");
+      document.getElementById("panelGestoraCard").classList.remove("hidden");
+      cargarPedidosGestora();
+    });
+
+    document.getElementById("btnSalirGestora").addEventListener("click", () => {
+      document.getElementById("claveGestora").value = "";
+      mostrarPantalla("acceso");
+    });
+
+    document.getElementById("btnRefrescarGestora").addEventListener("click", cargarPedidosGestora);
+
+    async function cargarPedidosGestora() {
+      const cont = document.getElementById("listaGestora");
+      cont.innerHTML = "Cargando pedidos...";
+
+      try {
+        const pedidos = await obtenerPedidos();
+        if (!pedidos.length) {
+          cont.innerHTML = `<p class="muted">No hay pedidos registrados en Firestore.</p>`;
+          return;
+        }
+
+        cont.innerHTML = pedidos
+          .map((p) => {
+            const optionsHtml = ESTADOS_PEDIDO.map(
+              (est) => `<option value="${est}" ${p.estado === est ? "selected" : ""}>${est}</option>`
+            ).join("");
+
+            const pagoHtml = p.pagoReportado
+              ? `<div class="aviso-confirmada">Pago reportado: $${Number(p.pagoReportado.monto || 0).toFixed(2)} • ${p.pagoReportado.metodo || ""} • Ref: ${p.pagoReportado.referencia || "-"}</div>`
+              : "";
+
+            return `
+              <div class="order-item ${p.pagoReportado ? "confirmada" : ""}">
+                <div class="order-header">
+                  <strong>${p.codigo || "Pedido"} — ${p.clienteNombre || "Cliente"}</strong>
+                  <span class="badge">$${Number(p.total || 0).toFixed(2)}</span>
+                </div>
+                <div class="muted">Tel: ${p.clienteTelefono || "-"} • Prendas: ${p.cantidad || 1}</div>
+                <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+                ${pagoHtml}
+                <button class="btn btn-primary btn-confirmar-cot" data-id="${p.id}" type="button">Confirmar cotización</button>
+                <label style="margin-top:8px;">Actualizar estado</label>
+                <select class="select-estado" data-id="${p.id}">
+                  ${optionsHtml}
+                </select>
+              </div>
+            `;
+          })
+          .join("");
+
+        cont.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const pedidoId = btn.dataset.id;
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), {
+                estado: "Adelanto confirmado — Comprando en SHEIN"
+              });
+              alert("Pedido / adelanto confirmado.");
+              cargarPedidosGestora();
+            } catch (err) {
+              alert(`Error al confirmar: ${err.message}`);
+            }
+          });
+        });
+
+        cont.querySelectorAll(".select-estado").forEach((sel) => {
+          sel.addEventListener("change", async () => {
+            const pedidoId = sel.dataset.id;
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: sel.value });
+              alert(`Estado actualizado a: ${sel.value}`);
+            } catch (err) {
+              alert(`Error al actualizar: ${err.message}`);
+            }
+          });
+        });
+      } catch (err) {
+        cont.innerHTML = `<p class="muted">Error al cargar panel: ${err.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
