@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6d28d9" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>Glamurosa Import</title>
   <style>
     :root {
@@ -13,6 +15,7 @@
       --primary-dark: #4c1d95;
       --primary-soft: #f3e8ff;
       --accent: #db2777;
+      --gold: #eab308;
       --text: #1f1635;
       --muted: #6b5f84;
       --border: #e6dcf7;
@@ -37,21 +40,41 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
       color: #ffffff;
-      padding: 18px 16px 15px;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(76, 29, 149, 0.2);
+      padding: 16px 16px 14px;
+      box-shadow: 0 4px 16px rgba(76, 29, 149, 0.22);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      background: #e9d5ff;
+      flex-shrink: 0;
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       letter-spacing: 0.3px;
     }
 
     header p {
-      margin: 4px 0 0;
-      font-size: 0.85rem;
-      opacity: 0.94;
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      opacity: 0.95;
     }
 
     .container {
@@ -383,8 +406,13 @@
 </head>
 <body>
   <header>
-    <h1>Glamurosa Import</h1>
-    <p>Moda, estilo y compras internacionales a tu alcance</p>
+    <div class="header-inner">
+      <img src="logo.png" alt="Logo Glamurosa Import" class="brand-logo" />
+      <div>
+        <h1>Glamurosa Import</h1>
+        <p>Moda, estilo y compras internacionales a tu alcance</p>
+      </div>
+    </div>
   </header>
 
   <main class="container">
