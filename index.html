@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6d28d9" />
-  <title>Glamurosa Import — Acceso, Cotizador y Pedidos</title>
+  <title>Glamurosa Import</title>
   <style>
     :root {
       --bg: #faf7ff;
@@ -31,87 +31,53 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
       color: #ffffff;
-      padding: 18px 16px 14px;
+      padding: 18px 16px 15px;
       text-align: center;
       box-shadow: 0 4px 16px rgba(76, 29, 149, 0.2);
     }
 
     header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       letter-spacing: 0.3px;
     }
 
     header p {
       margin: 4px 0 0;
       font-size: 0.85rem;
-      opacity: 0.92;
-    }
-
-    .nav-tabs {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: #ffffff;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(31, 22, 53, 0.06);
-    }
-
-    .tab-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 3px 10px rgba(109, 40, 217, 0.28);
+      opacity: 0.94;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
+      padding: 18px 14px 52px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.05);
+      box-shadow: 0 4px 16px rgba(109, 40, 217, 0.06);
     }
 
     .card h2 {
-      margin: 0 0 10px;
-      font-size: 1.08rem;
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
       color: var(--primary-dark);
     }
 
@@ -119,16 +85,16 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin: 14px 0 6px;
     }
 
     .mode-btn {
-      padding: 10px;
-      border-radius: 10px;
+      padding: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
       color: var(--text);
     }
@@ -143,7 +109,7 @@
       display: block;
       font-size: 0.85rem;
       font-weight: 600;
-      margin: 10px 0 5px;
+      margin: 11px 0 5px;
       color: var(--text);
     }
 
@@ -152,7 +118,7 @@
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.95rem;
       background: #ffffff;
       color: var(--text);
@@ -168,6 +134,84 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.22);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      margin-top: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .catalog-item {
+      border: 1px solid var(--border);
+      background: #fcfaff;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .catalog-item strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.94rem;
+      margin-bottom: 4px;
+    }
+
+    .info-box {
+      border-left: 4px solid var(--primary);
+      background: #fcfaff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
     }
 
     .summary-box {
@@ -220,40 +264,6 @@
       color: var(--primary-dark);
     }
 
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      margin-top: 0;
-    }
-
     .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
@@ -301,7 +311,19 @@
 
     .muted {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+    }
+
+    .link-subtle {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .hidden {
@@ -312,94 +334,146 @@
 <body>
   <header>
     <h1>Glamurosa Import</h1>
-    <p>Registro y Acceso • Cotizador SHEIN • Rastreo • Gestora</p>
+    <p>Moda, estilo y compras internacionales a tu alcance</p>
   </header>
 
-  <nav class="nav-tabs" aria-label="Secciones de la aplicación">
-    <button class="tab-btn active" data-tab="acceso" type="button">Acceso</button>
-    <button class="tab-btn" data-tab="cotizador" type="button">Cotizador</button>
-    <button class="tab-btn" data-tab="rastreo" type="button">Rastreo</button>
-    <button class="tab-btn" data-tab="gestora" type="button">Gestora</button>
-  </nav>
-
   <main class="container">
-    <!-- PESTAÑA INICIAL (1): REGISTRO E INICIO DE SESIÓN DE CLIENTE -->
-    <section id="tab-acceso" class="tab-panel active">
-      <div id="vistaAccesoForm" class="card">
-        <h2>Bienvenida a Glamurosa Import</h2>
-        <p class="muted">Regístrate o inicia sesión para cotizar tus prendas SHEIN y revisar el estado de tus pedidos.</p>
+    <!-- PANTALLA 1: SOLO REGISTRO O INICIO DE SESIÓN -->
+    <section id="pantallaAcceso" class="card">
+      <h2>Bienvenida</h2>
+      <p class="muted">Inicia sesión o regístrate para entrar a la tienda, ver el catálogo y realizar tu pedido.</p>
 
-        <div class="mode-switch">
-          <button id="btnModoLogin" class="mode-btn active" type="button">Iniciar sesión</button>
-          <button id="btnModoRegistro" class="mode-btn" type="button">Registrarse</button>
-        </div>
-
-        <!-- Formulario Inicio de Sesión -->
-        <div id="formLoginCliente">
-          <label for="loginTelefono">Teléfono / WhatsApp</label>
-          <input id="loginTelefono" type="tel" placeholder="Ej. 0414-0000000" />
-
-          <label for="loginNombre">Nombre (opcional si ya estás registrada)</label>
-          <input id="loginNombre" type="text" placeholder="Ej. María Pérez" />
-
-          <button id="btnIniciarSesion" class="btn btn-primary" type="button">Iniciar sesión</button>
-        </div>
-
-        <!-- Formulario Registro de Cliente -->
-        <div id="formRegistroCliente" class="hidden">
-          <label for="regNombre">Nombre y apellido</label>
-          <input id="regNombre" type="text" placeholder="Ej. María Pérez" />
-
-          <label for="regTelefono">Teléfono / WhatsApp</label>
-          <input id="regTelefono" type="tel" placeholder="Ej. 0414-0000000" />
-
-          <label for="regCiudad">Ciudad / Zona de entrega</label>
-          <input id="regCiudad" type="text" placeholder="Ej. Maracaibo" />
-
-          <button id="btnRegistrarCliente" class="btn btn-primary" type="button">Crear cuenta y continuar</button>
-        </div>
-
-        <div id="msgAcceso" class="status-msg"></div>
+      <div class="mode-switch">
+        <button id="btnModoLogin" class="mode-btn active" type="button">Iniciar sesión</button>
+        <button id="btnModoRegistro" class="mode-btn" type="button">Registrarse</button>
       </div>
 
-      <div id="vistaSesionActiva" class="card hidden">
-        <div class="order-header">
+      <div id="formLogin">
+        <label for="loginTelefono">Teléfono / WhatsApp</label>
+        <input id="loginTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+        <label for="loginNombre">Nombre (opcional)</label>
+        <input id="loginNombre" type="text" placeholder="Ej. María Pérez" />
+
+        <button id="btnEntrarCliente" class="btn btn-primary" type="button">Iniciar sesión</button>
+      </div>
+
+      <div id="formRegistro" class="hidden">
+        <label for="regNombre">Nombre y apellido</label>
+        <input id="regNombre" type="text" placeholder="Ej. María Pérez" />
+
+        <label for="regTelefono">Teléfono / WhatsApp</label>
+        <input id="regTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+        <label for="regCiudad">Ciudad / Zona</label>
+        <input id="regCiudad" type="text" placeholder="Ej. Maracaibo" />
+
+        <button id="btnCrearCuenta" class="btn btn-primary" type="button">Registrarse y entrar</button>
+      </div>
+
+      <div id="msgAcceso" class="status-msg"></div>
+
+      <button id="btnAbrirGestoraDiscreto" class="link-subtle" type="button">Acceso gestora</button>
+    </section>
+
+    <!-- PANTALLA 2: TIENDA DESPLEGADA AL INICIAR SESIÓN (CATÁLOGO, MISIÓN, VISIÓN, QUIÉNES SOMOS Y PEDIDO) -->
+    <section id="pantallaTienda" class="hidden">
+      <div class="card">
+        <div class="top-bar">
           <div>
-            <h2 id="saludoCliente" style="margin:0;">Hola</h2>
-            <span id="datosClienteActivo" class="muted"></span>
+            <h2 id="bienvenidaUsuario" style="margin:0;">Hola</h2>
+            <span id="subtituloUsuario" class="muted"></span>
           </div>
-          <button id="btnCerrarSesionCliente" class="btn btn-secondary btn-sm" type="button">Cerrar sesión</button>
+          <div style="display:flex; gap:6px;">
+            <button id="btnIrMisPedidos" class="btn btn-secondary btn-sm" type="button">Mis pedidos</button>
+            <button id="btnCerrarSesion" class="btn btn-secondary btn-sm" type="button">Salir</button>
+          </div>
         </div>
 
-        <button id="btnIrCotizador" class="btn btn-primary" type="button">Ir al Cotizador SHEIN</button>
-        <button id="btnIrRastreo" class="btn btn-secondary" type="button">Ver mis pedidos y rastreo</button>
+        <button id="btnEmpezarPedidoTop" class="btn btn-accent" type="button">Empezar a hacer un pedido</button>
+      </div>
 
-        <h3 style="margin:16px 0 6px; font-size:0.98rem; color:var(--primary-dark);">Mis pedidos recientes</h3>
-        <div id="listaPedidosClienteSesion" class="muted">Cargando tus pedidos...</div>
+      <!-- CATÁLOGO -->
+      <div class="card">
+        <h2>Catálogo</h2>
+        <p class="muted">Cotizamos directo según el precio de la página, con $1.00 USD por prenda, envío gratis ($0.00) y modalidad 50% adelanto / 50% contra entrega.</p>
+
+        <div class="catalog-grid">
+          <div class="catalog-item">
+            <strong>SHEIN</strong>
+            <span class="muted">Vestidos, conjuntos, blusas, calzado y accesorios.</span>
+          </div>
+          <div class="catalog-item">
+            <strong>Moda Infantil &amp; PatPat</strong>
+            <span class="muted"> Conjuntos, trajes de baño y ropa para niños y niñas.</span>
+          </div>
+          <div class="catalog-item">
+            <strong>Amazon &amp; Temu</strong>
+            <span class="muted">Personal shopping y artículos seleccionados por enlace.</span>
+          </div>
+          <div class="catalog-item">
+            <strong>Compras al Mayor (1688)</strong>
+            <span class="muted">Opciones de abastecimiento y lotes por encargo.</span>
+          </div>
+        </div>
+
+        <button id="btnEmpezarPedidoCatalogo" class="btn btn-primary" type="button">Empezar a hacer un pedido</button>
+      </div>
+
+      <!-- QUIÉNES SOMOS, MISIÓN Y VISIÓN -->
+      <div class="card">
+        <h2>Quiénes somos</h2>
+        <p class="muted" style="margin:0;">
+          En <strong>Glamurosa Import</strong> somos un equipo dedicado a acercar las tendencias internacionales de moda y compras por encargo a cada clienta de forma cercana, transparente y segura.
+        </p>
+
+        <div class="info-box">
+          <h3>Misión</h3>
+          <p class="muted" style="margin:0;">
+            Brindar una experiencia de compra ágil, confiable y accesible, acompañando cada cotización y entrega con atención personalizada y claridad en cada etapa.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>Visión</h3>
+          <p class="muted" style="margin:0;">
+            Consolidarnos como la tienda de importaciones y personal shopping preferida por su estilo, confianza y compromiso continuo con nuestras clientas.
+          </p>
+        </div>
+      </div>
+
+      <!-- MIS PEDIDOS / RASTREO RÁPIDO -->
+      <div id="seccionMisPedidos" class="card">
+        <h2>Mis pedidos y rastreo</h2>
+        <div id="listaPedidosCliente" class="muted">Aún no tienes pedidos registrados.</div>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: COTIZADOR -->
-    <section id="tab-cotizador" class="tab-panel">
+    <!-- PANTALLA 3: COTIZADOR DE PEDIDO -->
+    <section id="pantallaCotizador" class="hidden">
       <div class="card">
-        <h2>Cotizador de Pedido SHEIN</h2>
-        <label for="clienteNombre">Nombre del cliente</label>
-        <input id="clienteNombre" type="text" placeholder="Ej. María Pérez" />
+        <div class="top-bar">
+          <h2 style="margin:0;">Hacer un pedido SHEIN</h2>
+          <button id="btnVolverTienda" class="btn btn-secondary btn-sm" type="button">Volver a la tienda</button>
+        </div>
 
-        <label for="clienteTelefono">WhatsApp / Teléfono del cliente</label>
-        <input id="clienteTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+        <label for="cotNombre">Nombre del cliente</label>
+        <input id="cotNombre" type="text" placeholder="Ej. María Pérez" />
 
-        <label for="enlaceShein">Enlace de la prenda (SHEIN)</label>
-        <input id="enlaceShein" type="url" placeholder="https://onelink.shein.com/..." />
+        <label for="cotTelefono">WhatsApp / Teléfono</label>
+        <input id="cotTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+        <label for="cotEnlace">Enlace de la prenda (SHEIN)</label>
+        <input id="cotEnlace" type="url" placeholder="https://onelink.shein.com/..." />
 
         <div class="row-2">
           <div>
-            <label for="precioPagina">Precio en página ($ USD)</label>
-            <input id="precioPagina" type="number" step="0.01" min="0" value="25.00" />
+            <label for="cotPrecio">Precio en página ($ USD)</label>
+            <input id="cotPrecio" type="number" step="0.01" min="0" value="25.00" />
           </div>
           <div>
-            <label for="cantidadPrendas">Cantidad de prendas</label>
-            <input id="cantidadPrendas" type="number" min="1" step="1" value="1" />
+            <label for="cotCantidad">Cantidad de prendas</label>
+            <input id="cotCantidad" type="number" min="1" step="1" value="1" />
           </div>
         </div>
 
@@ -432,45 +506,27 @@
           </div>
         </div>
 
-        <button id="btnGuardarPedido" class="btn btn-primary" type="button">Guardar cotización en Firestore</button>
-        <button id="btnEnviarWhatsapp" class="btn btn-whatsapp" type="button">Enviar por WhatsApp</button>
+        <button id="btnGuardarCotizacion" class="btn btn-primary" type="button">Guardar pedido / cotización</button>
+        <button id="btnWhatsappCotizacion" class="btn btn-whatsapp" type="button">Enviar por WhatsApp</button>
         <div id="msgCotizador" class="status-msg"></div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="order-header">
-          <h2 style="margin:0;">Cotizaciones / Pedidos Guardados</h2>
-          <button id="btnActualizarCotizador" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
+    <!-- PANTALLA 4: GESTORA -->
+    <section id="pantallaGestora" class="hidden">
+      <div id="loginGestoraCard" class="card">
+        <div class="top-bar">
+          <h2 style="margin:0;">Acceso Gestora</h2>
+          <button id="btnVolverAccesoDesdeGestora" class="btn btn-secondary btn-sm" type="button">Volver</button>
         </div>
-        <div id="listaCotizador" class="muted">Cargando pedidos...</div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 3: RASTREO -->
-    <section id="tab-rastreo" class="tab-panel">
-      <div class="card">
-        <h2>Rastrear Pedido</h2>
-        <p class="muted">Consulta el estado de tu pedido usando tu código de pedido o tu número de teléfono.</p>
-        <label for="busquedaRastreo">Código de pedido o teléfono</label>
-        <input id="busquedaRastreo" type="text" placeholder="Ej. GL-1042 o 0414..." />
-        <button id="btnBuscarRastreo" class="btn btn-primary" type="button">Buscar estado</button>
-        <div id="resultadoRastreo"></div>
-      </div>
-    </section>
-
-    <!-- PESTAÑA 4: GESTORA (ADMINISTRACIÓN) -->
-    <section id="tab-gestora" class="tab-panel">
-      <div id="vistaLoginGestora" class="card">
-        <h2>Acceso Gestora</h2>
-        <p class="muted">Ingresa tu clave de administración para confirmar cotizaciones y actualizar estados.</p>
         <label for="claveGestora">Clave de gestora</label>
         <input id="claveGestora" type="password" placeholder="Ingresa tu clave" />
         <button id="btnEntrarGestora" class="btn btn-primary" type="button">Entrar al panel</button>
         <div id="msgGestora" class="status-msg"></div>
       </div>
 
-      <div id="vistaPanelGestora" class="card hidden">
-        <div class="order-header">
+      <div id="panelGestoraCard" class="card hidden">
+        <div class="top-bar">
           <h2 style="margin:0;">Panel de Gestora</h2>
           <div style="display:flex; gap:6px;">
             <button id="btnRefrescarGestora" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
@@ -521,76 +577,66 @@
       "Entregado / Contra entrega (50%) completado"
     ];
 
+    const pantallas = {
+      acceso: document.getElementById("pantallaAcceso"),
+      tienda: document.getElementById("pantallaTienda"),
+      cotizador: document.getElementById("pantallaCotizador"),
+      gestora: document.getElementById("pantallaGestora")
+    };
+
     let clienteActual = null;
 
-    // Navegación entre pestañas
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
-
-    function irAPestana(target) {
-      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
-      tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
-
-      if (target === "cotizador") cargarPedidosCotizador();
-      if (target === "acceso" && clienteActual) cargarPedidosDeClienteActual();
-      if (target === "gestora" && !document.getElementById("vistaPanelGestora").classList.contains("hidden")) {
-        cargarPedidosGestora();
-      }
+    function mostrarPantalla(nombre) {
+      Object.values(pantallas).forEach((el) => el.classList.add("hidden"));
+      pantallas[nombre].classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => irAPestana(btn.dataset.tab));
-    });
-
-    // Alternar entre Iniciar sesión y Registrarse
-    const btnModoLogin = document.getElementById("btnModoLogin");
-    const btnModoRegistro = document.getElementById("btnModoRegistro");
-    const formLoginCliente = document.getElementById("formLoginCliente");
-    const formRegistroCliente = document.getElementById("formRegistroCliente");
-
-    btnModoLogin.addEventListener("click", () => {
-      btnModoLogin.classList.add("active");
-      btnModoRegistro.classList.remove("active");
-      formLoginCliente.classList.remove("hidden");
-      formRegistroCliente.classList.add("hidden");
-    });
-
-    btnModoRegistro.addEventListener("click", () => {
-      btnModoRegistro.classList.add("active");
-      btnModoLogin.classList.remove("active");
-      formRegistroCliente.classList.remove("hidden");
-      formLoginCliente.classList.add("hidden");
-    });
 
     function mostrarMensaje(el, texto, esError = false) {
       el.textContent = texto;
       el.className = `status-msg ${esError ? "err" : "ok"}`;
     }
 
-    function activarSesionCliente(cliente) {
+    // Cambiar modo Login / Registro en pantalla inicial
+    const btnModoLogin = document.getElementById("btnModoLogin");
+    const btnModoRegistro = document.getElementById("btnModoRegistro");
+    const formLogin = document.getElementById("formLogin");
+    const formRegistro = document.getElementById("formRegistro");
+
+    btnModoLogin.addEventListener("click", () => {
+      btnModoLogin.classList.add("active");
+      btnModoRegistro.classList.remove("active");
+      formLogin.classList.remove("hidden");
+      formRegistro.classList.add("hidden");
+    });
+
+    btnModoRegistro.addEventListener("click", () => {
+      btnModoRegistro.classList.add("active");
+      btnModoLogin.classList.remove("active");
+      formRegistro.classList.remove("hidden");
+      formLogin.classList.add("hidden");
+    });
+
+    async function entrarATienda(cliente) {
       clienteActual = cliente;
-      document.getElementById("vistaAccesoForm").classList.add("hidden");
-      document.getElementById("vistaSesionActiva").classList.remove("hidden");
-      document.getElementById("saludoCliente").textContent = `Hola, ${cliente.nombre}`;
-      document.getElementById("datosClienteActivo").textContent =
-        `Tel: ${cliente.telefono}${cliente.ciudad ? ` • ${cliente.ciudad}` : ""}`;
-
-      // Prellenar datos en el cotizador
-      document.getElementById("clienteNombre").value = cliente.nombre || "";
-      document.getElementById("clienteTelefono").value = cliente.telefono || "";
-
-      cargarPedidosDeClienteActual();
+      document.getElementById("bienvenidaUsuario").textContent = `Hola, ${cliente.nombre}`;
+      document.getElementById("subtituloUsuario").textContent =
+        `${cliente.telefono}${cliente.ciudad ? ` • ${cliente.ciudad}` : ""}`;
+      document.getElementById("cotNombre").value = cliente.nombre || "";
+      document.getElementById("cotTelefono").value = cliente.telefono || "";
+      mostrarPantalla("tienda");
+      await cargarPedidosCliente();
     }
 
-    // Registrar cliente en Firestore
-    document.getElementById("btnRegistrarCliente").addEventListener("click", async () => {
+    // Registro
+    document.getElementById("btnCrearCuenta").addEventListener("click", async () => {
       const nombre = document.getElementById("regNombre").value.trim();
       const telefono = document.getElementById("regTelefono").value.trim();
       const ciudad = document.getElementById("regCiudad").value.trim();
       const msgEl = document.getElementById("msgAcceso");
 
       if (!nombre || !telefono) {
-        mostrarMensaje(msgEl, "Completa al menos tu nombre y tu teléfono para registrarte.", true);
+        mostrarMensaje(msgEl, "Ingresa tu nombre y teléfono para registrarte.", true);
         return;
       }
 
@@ -602,59 +648,62 @@
           registradoEn: new Date().toISOString()
         };
         await addDoc(clientesRef, nuevoCliente);
-        mostrarMensaje(msgEl, "¡Registro completado! Sesión iniciada.");
-        activarSesionCliente(nuevoCliente);
+        await entrarATienda(nuevoCliente);
       } catch (err) {
-        mostrarMensaje(msgEl, `Error al registrar: ${err.message}`, true);
+        mostrarMensaje(msgEl, `No se pudo completar el registro: ${err.message}`, true);
       }
     });
 
-    // Iniciar sesión de cliente
-    document.getElementById("btnIniciarSesion").addEventListener("click", async () => {
+    // Inicio de sesión
+    document.getElementById("btnEntrarCliente").addEventListener("click", async () => {
       const telefono = document.getElementById("loginTelefono").value.trim();
       const nombreIngresado = document.getElementById("loginNombre").value.trim();
       const msgEl = document.getElementById("msgAcceso");
 
       if (!telefono && !nombreIngresado) {
-        mostrarMensaje(msgEl, "Ingresa tu teléfono o nombre para iniciar sesión.", true);
+        mostrarMensaje(msgEl, "Escribe tu teléfono o nombre para iniciar sesión.", true);
         return;
       }
 
       try {
         const snap = await getDocs(clientesRef);
         const clientes = snap.docs.map((d) => d.data());
-        const encontrado = clientes.find(
+        const encontrada = clientes.find(
           (c) =>
             (telefono && String(c.telefono || "").trim().toLowerCase() === telefono.toLowerCase()) ||
             (nombreIngresado && String(c.nombre || "").trim().toLowerCase() === nombreIngresado.toLowerCase())
         );
 
-        if (encontrado) {
-          activarSesionCliente(encontrado);
-          return;
-        }
-
-        // Si aún no estaba en la colección clientes, permite acceso rápido con los datos ingresados
-        activarSesionCliente({
-          nombre: nombreIngresado || "Cliente",
-          telefono: telefono || "No indicado",
-          ciudad: ""
-        });
+        await entrarATienda(
+          encontrada || {
+            nombre: nombreIngresado || "Clienta",
+            telefono: telefono || "No indicado",
+            ciudad: ""
+          }
+        );
       } catch (err) {
         mostrarMensaje(msgEl, `Error al iniciar sesión: ${err.message}`, true);
       }
     });
 
-    document.getElementById("btnCerrarSesionCliente").addEventListener("click", () => {
+    document.getElementById("btnCerrarSesion").addEventListener("click", () => {
       clienteActual = null;
-      document.getElementById("vistaSesionActiva").classList.add("hidden");
-      document.getElementById("vistaAccesoForm").classList.remove("hidden");
+      document.getElementById("msgAcceso").className = "status-msg";
+      mostrarPantalla("acceso");
     });
 
-    document.getElementById("btnIrCotizador").addEventListener("click", () => irAPestana("cotizador"));
-    document.getElementById("btnIrRastreo").addEventListener("click", () => irAPestana("rastreo"));
+    document.getElementById("btnEmpezarPedidoTop").addEventListener("click", () => mostrarPantalla("cotizador"));
+    document.getElementById("btnEmpezarPedidoCatalogo").addEventListener("click", () => mostrarPantalla("cotizador"));
+    document.getElementById("btnVolverTienda").addEventListener("click", async () => {
+      mostrarPantalla("tienda");
+      await cargarPedidosCliente();
+    });
+    document.getElementById("btnIrMisPedidos").addEventListener("click", async () => {
+      await cargarPedidosCliente();
+      document.getElementById("seccionMisPedidos").scrollIntoView({ behavior: "smooth" });
+    });
 
-    async function obtenerTodosLosPedidos() {
+    async function obtenerPedidos() {
       try {
         const q = query(pedidosRef, orderBy("creadoEn", "desc"));
         const snap = await getDocs(q);
@@ -665,13 +714,13 @@
       }
     }
 
-    async function cargarPedidosDeClienteActual() {
-      const cont = document.getElementById("listaPedidosClienteSesion");
+    async function cargarPedidosCliente() {
+      const cont = document.getElementById("listaPedidosCliente");
       if (!clienteActual) return;
-      cont.innerHTML = "Cargando tus pedidos...";
+      cont.innerHTML = "Cargando pedidos...";
 
       try {
-        const pedidos = await obtenerTodosLosPedidos();
+        const pedidos = await obtenerPedidos();
         const suyos = pedidos.filter(
           (p) =>
             (clienteActual.telefono &&
@@ -681,7 +730,7 @@
         );
 
         if (!suyos.length) {
-          cont.innerHTML = `<p class="muted">Aún no tienes cotizaciones o pedidos guardados.</p>`;
+          cont.innerHTML = `<p class="muted" style="margin:0;">Aún no tienes pedidos registrados. Toca "Empezar a hacer un pedido" para cotizar.</p>`;
           return;
         }
 
@@ -700,17 +749,17 @@
           )
           .join("");
       } catch (err) {
-        cont.innerHTML = `<p class="muted">Error al cargar tus pedidos: ${err.message}</p>`;
+        cont.innerHTML = `<p class="muted">No se pudieron cargar tus pedidos: ${err.message}</p>`;
       }
     }
 
-    // Cálculo del cotizador
-    const precioInput = document.getElementById("precioPagina");
-    const cantidadInput = document.getElementById("cantidadPrendas");
+    // Cálculo de cotización
+    const precioEl = document.getElementById("cotPrecio");
+    const cantidadEl = document.getElementById("cotCantidad");
 
     function calcularCotizacion() {
-      const precio = Math.max(0, parseFloat(precioInput.value) || 0);
-      const cantidad = Math.max(1, parseInt(cantidadInput.value, 10) || 1);
+      const precio = Math.max(0, parseFloat(precioEl.value) || 0);
+      const cantidad = Math.max(1, parseInt(cantidadEl.value, 10) || 1);
       const subtotal = precio * cantidad;
       const comision = cantidad * 1.0;
       const envio = 0;
@@ -727,23 +776,21 @@
       return { precio, cantidad, subtotal, comision, envio, total, adelanto, entrega };
     }
 
-    precioInput.addEventListener("input", calcularCotizacion);
-    cantidadInput.addEventListener("input", calcularCotizacion);
+    precioEl.addEventListener("input", calcularCotizacion);
+    cantidadEl.addEventListener("input", calcularCotizacion);
     calcularCotizacion();
 
-    function generarCodigoPedido() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return `GL-${num}`;
+    function generarCodigo() {
+      return `GL-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
-    // Guardar cotización en Firestore
-    document.getElementById("btnGuardarPedido").addEventListener("click", async () => {
+    document.getElementById("btnGuardarCotizacion").addEventListener("click", async () => {
       const msgEl = document.getElementById("msgCotizador");
-      const nombre = document.getElementById("clienteNombre").value.trim() || "Cliente sin nombre";
-      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
-      const enlace = document.getElementById("enlaceShein").value.trim() || "No indicado";
+      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
+      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
+      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
       const calc = calcularCotizacion();
-      const codigo = generarCodigoPedido();
+      const codigo = generarCodigo();
 
       try {
         await addDoc(pedidosRef, {
@@ -763,22 +810,20 @@
           creadoEn: new Date().toISOString()
         });
 
-        mostrarMensaje(msgEl, `Cotización ${codigo} guardada en Firestore correctamente.`);
-        cargarPedidosCotizador();
+        mostrarMensaje(msgEl, `Pedido ${codigo} guardado correctamente. Puedes verlo en "Mis pedidos".`);
       } catch (err) {
-        mostrarMensaje(msgEl, `No se pudo guardar en Firestore: ${err.message}`, true);
+        mostrarMensaje(msgEl, `Error al guardar el pedido: ${err.message}`, true);
       }
     });
 
-    // Enviar resumen por WhatsApp
-    document.getElementById("btnEnviarWhatsapp").addEventListener("click", () => {
-      const nombre = document.getElementById("clienteNombre").value.trim() || "Cliente";
-      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
-      const enlace = document.getElementById("enlaceShein").value.trim() || "No indicado";
+    document.getElementById("btnWhatsappCotizacion").addEventListener("click", () => {
+      const nombre = document.getElementById("cotNombre").value.trim() || clienteActual?.nombre || "Cliente";
+      const telefono = document.getElementById("cotTelefono").value.trim() || clienteActual?.telefono || "No indicado";
+      const enlace = document.getElementById("cotEnlace").value.trim() || "No indicado";
       const calc = calcularCotizacion();
 
       const texto = [
-        "*Glamurosa Import — Cotización SHEIN*",
+        "*Glamurosa Import — Nuevo Pedido SHEIN*",
         `Cliente: ${nombre}`,
         `Teléfono: ${telefono}`,
         `Prendas: ${calc.cantidad}`,
@@ -795,117 +840,47 @@
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    async function cargarPedidosCotizador() {
-      const listaEl = document.getElementById("listaCotizador");
-      listaEl.innerHTML = "Cargando pedidos...";
-      try {
-        const pedidos = await obtenerTodosLosPedidos();
-        if (!pedidos.length) {
-          listaEl.innerHTML = `<p class="muted">Aún no hay pedidos guardados en Firestore.</p>`;
-          return;
-        }
-        listaEl.innerHTML = pedidos
-          .slice(0, 10)
-          .map(
-            (p) => `
-          <div class="order-item">
-            <div class="order-header">
-              <strong>${p.codigo || "Pedido"} — ${p.clienteNombre || "Cliente"}</strong>
-              <span class="badge">$${Number(p.total || 0).toFixed(2)}</span>
-            </div>
-            <div class="muted">Estado: ${p.estado || ESTADOS_PEDIDO[0]}</div>
-            <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
-          </div>
-        `
-          )
-          .join("");
-      } catch (err) {
-        listaEl.innerHTML = `<p class="muted">Error al cargar pedidos: ${err.message}</p>`;
-      }
-    }
-
-    document.getElementById("btnActualizarCotizador").addEventListener("click", cargarPedidosCotizador);
-    cargarPedidosCotizador();
-
-    // Rastreo de pedidos
-    document.getElementById("btnBuscarRastreo").addEventListener("click", async () => {
-      const term = document.getElementById("busquedaRastreo").value.trim().toLowerCase();
-      const outEl = document.getElementById("resultadoRastreo");
-
-      if (!term) {
-        outEl.innerHTML = `<div class="status-msg err">Escribe un código (ej. GL-1042) o número de teléfono.</div>`;
-        return;
-      }
-
-      outEl.innerHTML = `<p class="muted">Buscando pedido...</p>`;
-      try {
-        const pedidos = await obtenerTodosLosPedidos();
-        const encontrados = pedidos.filter(
-          (p) =>
-            String(p.codigo || "").toLowerCase().includes(term) ||
-            String(p.clienteTelefono || "").toLowerCase().includes(term)
-        );
-
-        if (!encontrados.length) {
-          outEl.innerHTML = `<div class="status-msg err">No se encontraron pedidos con "${term}".</div>`;
-          return;
-        }
-
-        outEl.innerHTML = encontrados
-          .map(
-            (p) => `
-          <div class="order-item">
-            <div class="order-header">
-              <strong>Código: ${p.codigo || "Sin código"}</strong>
-              <span class="badge">${p.estado || ESTADOS_PEDIDO[0]}</span>
-            </div>
-            <div>Cliente: <strong>${p.clienteNombre || "Cliente"}</strong></div>
-            <div class="muted">Total: $${Number(p.total || 0).toFixed(2)} • Adelanto: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
-          </div>
-        `
-          )
-          .join("");
-      } catch (err) {
-        outEl.innerHTML = `<div class="status-msg err">Error al consultar: ${err.message}</div>`;
-      }
+    // Gestora
+    document.getElementById("btnAbrirGestoraDiscreto").addEventListener("click", () => {
+      document.getElementById("panelGestoraCard").classList.add("hidden");
+      document.getElementById("loginGestoraCard").classList.remove("hidden");
+      mostrarPantalla("gestora");
     });
 
-    // Acceso y panel de gestora
-    document.getElementById("btnEntrarGestora").addEventListener("click", async () => {
+    document.getElementById("btnVolverAccesoDesdeGestora").addEventListener("click", () => mostrarPantalla("acceso"));
+
+    document.getElementById("btnEntrarGestora").addEventListener("click", () => {
       const clave = document.getElementById("claveGestora").value;
       const msgEl = document.getElementById("msgGestora");
-
       if (clave !== CLAVE_GESTORA) {
         mostrarMensaje(msgEl, "Clave incorrecta.", true);
         return;
       }
-
       msgEl.className = "status-msg";
-      document.getElementById("vistaLoginGestora").classList.add("hidden");
-      document.getElementById("vistaPanelGestora").classList.remove("hidden");
+      document.getElementById("loginGestoraCard").classList.add("hidden");
+      document.getElementById("panelGestoraCard").classList.remove("hidden");
       cargarPedidosGestora();
     });
 
     document.getElementById("btnSalirGestora").addEventListener("click", () => {
       document.getElementById("claveGestora").value = "";
-      document.getElementById("vistaPanelGestora").classList.add("hidden");
-      document.getElementById("vistaLoginGestora").classList.remove("hidden");
+      mostrarPantalla("acceso");
     });
 
     document.getElementById("btnRefrescarGestora").addEventListener("click", cargarPedidosGestora);
 
     async function cargarPedidosGestora() {
-      const contEl = document.getElementById("listaGestora");
-      contEl.innerHTML = "Cargando pedidos...";
+      const cont = document.getElementById("listaGestora");
+      cont.innerHTML = "Cargando pedidos...";
 
       try {
-        const pedidos = await obtenerTodosLosPedidos();
+        const pedidos = await obtenerPedidos();
         if (!pedidos.length) {
-          contEl.innerHTML = `<p class="muted">No hay pedidos registrados en Firestore.</p>`;
+          cont.innerHTML = `<p class="muted">No hay pedidos registrados en Firestore.</p>`;
           return;
         }
 
-        contEl.innerHTML = pedidos
+        cont.innerHTML = pedidos
           .map((p) => {
             const optionsHtml = ESTADOS_PEDIDO.map(
               (est) => `<option value="${est}" ${p.estado === est ? "selected" : ""}>${est}</option>`
@@ -929,12 +904,13 @@
           })
           .join("");
 
-        contEl.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
+        cont.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const pedidoId = btn.dataset.id;
-            const estadoConfirmado = "Cotización confirmada — Pendiente adelanto (50%)";
             try {
-              await updateDoc(doc(db, "pedidos", pedidoId), { estado: estadoConfirmado });
+              await updateDoc(doc(db, "pedidos", pedidoId), {
+                estado: "Cotización confirmada — Pendiente adelanto (50%)"
+              });
               alert("Cotización confirmada.");
               cargarPedidosGestora();
             } catch (err) {
@@ -943,20 +919,19 @@
           });
         });
 
-        contEl.querySelectorAll(".select-estado").forEach((sel) => {
+        cont.querySelectorAll(".select-estado").forEach((sel) => {
           sel.addEventListener("change", async () => {
             const pedidoId = sel.dataset.id;
-            const nuevoEstado = sel.value;
             try {
-              await updateDoc(doc(db, "pedidos", pedidoId), { estado: nuevoEstado });
-              alert(`Estado actualizado a: ${nuevoEstado}`);
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: sel.value });
+              alert(`Estado actualizado a: ${sel.value}`);
             } catch (err) {
               alert(`Error al actualizar: ${err.message}`);
             }
           });
         });
       } catch (err) {
-        contEl.innerHTML = `<p class="muted">Error al cargar panel: ${err.message}</p>`;
+        cont.innerHTML = `<p class="muted">Error al cargar panel: ${err.message}</p>`;
       }
     }
   </script>
