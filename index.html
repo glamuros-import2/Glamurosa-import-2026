@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6d28d9" />
-  <title>Glamurosa Import — Cotizador, Rastreo y Gestión</title>
+  <title>Glamurosa Import — Acceso, Cotizador y Pedidos</title>
   <style>
     :root {
       --bg: #faf7ff;
@@ -73,7 +73,7 @@
       color: var(--text);
       padding: 9px 6px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -112,6 +112,30 @@
     .card h2 {
       margin: 0 0 10px;
       font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .mode-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
       color: var(--primary-dark);
     }
 
@@ -288,19 +312,75 @@
 <body>
   <header>
     <h1>Glamurosa Import</h1>
-    <p>Cotizador SHEIN • Rastreo • Clientes • Gestora</p>
+    <p>Registro y Acceso • Cotizador SHEIN • Rastreo • Gestora</p>
   </header>
 
   <nav class="nav-tabs" aria-label="Secciones de la aplicación">
-    <button class="tab-btn active" data-tab="cotizador" type="button">Cotizador</button>
+    <button class="tab-btn active" data-tab="acceso" type="button">Acceso</button>
+    <button class="tab-btn" data-tab="cotizador" type="button">Cotizador</button>
     <button class="tab-btn" data-tab="rastreo" type="button">Rastreo</button>
-    <button class="tab-btn" data-tab="clientes" type="button">Clientes</button>
     <button class="tab-btn" data-tab="gestora" type="button">Gestora</button>
   </nav>
 
   <main class="container">
-    <!-- PESTAÑA 1: COTIZADOR -->
-    <section id="tab-cotizador" class="tab-panel active">
+    <!-- PESTAÑA INICIAL (1): REGISTRO E INICIO DE SESIÓN DE CLIENTE -->
+    <section id="tab-acceso" class="tab-panel active">
+      <div id="vistaAccesoForm" class="card">
+        <h2>Bienvenida a Glamurosa Import</h2>
+        <p class="muted">Regístrate o inicia sesión para cotizar tus prendas SHEIN y revisar el estado de tus pedidos.</p>
+
+        <div class="mode-switch">
+          <button id="btnModoLogin" class="mode-btn active" type="button">Iniciar sesión</button>
+          <button id="btnModoRegistro" class="mode-btn" type="button">Registrarse</button>
+        </div>
+
+        <!-- Formulario Inicio de Sesión -->
+        <div id="formLoginCliente">
+          <label for="loginTelefono">Teléfono / WhatsApp</label>
+          <input id="loginTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+          <label for="loginNombre">Nombre (opcional si ya estás registrada)</label>
+          <input id="loginNombre" type="text" placeholder="Ej. María Pérez" />
+
+          <button id="btnIniciarSesion" class="btn btn-primary" type="button">Iniciar sesión</button>
+        </div>
+
+        <!-- Formulario Registro de Cliente -->
+        <div id="formRegistroCliente" class="hidden">
+          <label for="regNombre">Nombre y apellido</label>
+          <input id="regNombre" type="text" placeholder="Ej. María Pérez" />
+
+          <label for="regTelefono">Teléfono / WhatsApp</label>
+          <input id="regTelefono" type="tel" placeholder="Ej. 0414-0000000" />
+
+          <label for="regCiudad">Ciudad / Zona de entrega</label>
+          <input id="regCiudad" type="text" placeholder="Ej. Maracaibo" />
+
+          <button id="btnRegistrarCliente" class="btn btn-primary" type="button">Crear cuenta y continuar</button>
+        </div>
+
+        <div id="msgAcceso" class="status-msg"></div>
+      </div>
+
+      <div id="vistaSesionActiva" class="card hidden">
+        <div class="order-header">
+          <div>
+            <h2 id="saludoCliente" style="margin:0;">Hola</h2>
+            <span id="datosClienteActivo" class="muted"></span>
+          </div>
+          <button id="btnCerrarSesionCliente" class="btn btn-secondary btn-sm" type="button">Cerrar sesión</button>
+        </div>
+
+        <button id="btnIrCotizador" class="btn btn-primary" type="button">Ir al Cotizador SHEIN</button>
+        <button id="btnIrRastreo" class="btn btn-secondary" type="button">Ver mis pedidos y rastreo</button>
+
+        <h3 style="margin:16px 0 6px; font-size:0.98rem; color:var(--primary-dark);">Mis pedidos recientes</h3>
+        <div id="listaPedidosClienteSesion" class="muted">Cargando tus pedidos...</div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: COTIZADOR -->
+    <section id="tab-cotizador" class="tab-panel">
       <div class="card">
         <h2>Cotizador de Pedido SHEIN</h2>
         <label for="clienteNombre">Nombre del cliente</label>
@@ -352,21 +432,21 @@
           </div>
         </div>
 
-        <button id="btnGuardarPedido" class="btn btn-primary" type="button">Guardar en Firestore</button>
+        <button id="btnGuardarPedido" class="btn btn-primary" type="button">Guardar cotización en Firestore</button>
         <button id="btnEnviarWhatsapp" class="btn btn-whatsapp" type="button">Enviar por WhatsApp</button>
         <div id="msgCotizador" class="status-msg"></div>
       </div>
 
       <div class="card">
         <div class="order-header">
-          <h2 style="margin:0;">Pedidos Guardados</h2>
+          <h2 style="margin:0;">Cotizaciones / Pedidos Guardados</h2>
           <button id="btnActualizarCotizador" class="btn btn-secondary btn-sm" type="button">Actualizar</button>
         </div>
         <div id="listaCotizador" class="muted">Cargando pedidos...</div>
       </div>
     </section>
 
-    <!-- PESTAÑA 2: RASTREO -->
+    <!-- PESTAÑA 3: RASTREO -->
     <section id="tab-rastreo" class="tab-panel">
       <div class="card">
         <h2>Rastrear Pedido</h2>
@@ -378,38 +458,11 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: INICIO DE SESIÓN CLIENTES -->
-    <section id="tab-clientes" class="tab-panel">
-      <div id="vistaLoginCliente" class="card">
-        <h2>Inicio de Sesión — Clientes</h2>
-        <p class="muted">Ingresa con tu nombre y teléfono registrado para ver tus pedidos cotizados y activos.</p>
-        <label for="loginClienteNombre">Tu nombre</label>
-        <input id="loginClienteNombre" type="text" placeholder="Ej. María Pérez" />
-
-        <label for="loginClienteTelefono">Tu teléfono / WhatsApp</label>
-        <input id="loginClienteTelefono" type="tel" placeholder="Ej. 0414-0000000" />
-
-        <button id="btnIngresarCliente" class="btn btn-primary" type="button">Ingresar a mis pedidos</button>
-        <div id="msgCliente" class="status-msg"></div>
-      </div>
-
-      <div id="vistaPanelCliente" class="card hidden">
-        <div class="order-header">
-          <div>
-            <h2 id="tituloClienteActivo" style="margin:0;">Mis Pedidos</h2>
-            <span id="subtituloClienteActivo" class="muted"></span>
-          </div>
-          <button id="btnSalirCliente" class="btn btn-secondary btn-sm" type="button">Cerrar sesión</button>
-        </div>
-        <div id="pedidosClienteLista"></div>
-      </div>
-    </section>
-
     <!-- PESTAÑA 4: GESTORA (ADMINISTRACIÓN) -->
     <section id="tab-gestora" class="tab-panel">
       <div id="vistaLoginGestora" class="card">
         <h2>Acceso Gestora</h2>
-        <p class="muted">Ingresa tu clave de administración para gestionar pedidos y actualizar estados.</p>
+        <p class="muted">Ingresa tu clave de administración para confirmar cotizaciones y actualizar estados.</p>
         <label for="claveGestora">Clave de gestora</label>
         <input id="claveGestora" type="password" placeholder="Ingresa tu clave" />
         <button id="btnEntrarGestora" class="btn btn-primary" type="button">Entrar al panel</button>
@@ -454,34 +507,202 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const pedidosRef = collection(db, "pedidos");
+    const clientesRef = collection(db, "clientes");
 
     const CLAVE_GESTORA = "glamurosa2026";
     const WHATSAPP_GESTORA = "584140000000";
 
     const ESTADOS_PEDIDO = [
-      "Cotizado / Pendiente adelanto (50%)",
+      "Cotizado / Pendiente confirmación",
+      "Cotización confirmada — Pendiente adelanto (50%)",
       "Adelanto confirmado — Comprando en SHEIN",
       "En tránsito internacional",
       "Llegó a Venezuela / Preparando entrega",
       "Entregado / Contra entrega (50%) completado"
     ];
 
+    let clienteActual = null;
+
     // Navegación entre pestañas
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
-        tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+    function irAPestana(target) {
+      tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
 
-        if (target === "cotizador") cargarPedidosCotizador();
-        if (target === "gestora" && !document.getElementById("vistaPanelGestora").classList.contains("hidden")) {
-          cargarPedidosGestora();
-        }
-      });
+      if (target === "cotizador") cargarPedidosCotizador();
+      if (target === "acceso" && clienteActual) cargarPedidosDeClienteActual();
+      if (target === "gestora" && !document.getElementById("vistaPanelGestora").classList.contains("hidden")) {
+        cargarPedidosGestora();
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => irAPestana(btn.dataset.tab));
     });
+
+    // Alternar entre Iniciar sesión y Registrarse
+    const btnModoLogin = document.getElementById("btnModoLogin");
+    const btnModoRegistro = document.getElementById("btnModoRegistro");
+    const formLoginCliente = document.getElementById("formLoginCliente");
+    const formRegistroCliente = document.getElementById("formRegistroCliente");
+
+    btnModoLogin.addEventListener("click", () => {
+      btnModoLogin.classList.add("active");
+      btnModoRegistro.classList.remove("active");
+      formLoginCliente.classList.remove("hidden");
+      formRegistroCliente.classList.add("hidden");
+    });
+
+    btnModoRegistro.addEventListener("click", () => {
+      btnModoRegistro.classList.add("active");
+      btnModoLogin.classList.remove("active");
+      formRegistroCliente.classList.remove("hidden");
+      formLoginCliente.classList.add("hidden");
+    });
+
+    function mostrarMensaje(el, texto, esError = false) {
+      el.textContent = texto;
+      el.className = `status-msg ${esError ? "err" : "ok"}`;
+    }
+
+    function activarSesionCliente(cliente) {
+      clienteActual = cliente;
+      document.getElementById("vistaAccesoForm").classList.add("hidden");
+      document.getElementById("vistaSesionActiva").classList.remove("hidden");
+      document.getElementById("saludoCliente").textContent = `Hola, ${cliente.nombre}`;
+      document.getElementById("datosClienteActivo").textContent =
+        `Tel: ${cliente.telefono}${cliente.ciudad ? ` • ${cliente.ciudad}` : ""}`;
+
+      // Prellenar datos en el cotizador
+      document.getElementById("clienteNombre").value = cliente.nombre || "";
+      document.getElementById("clienteTelefono").value = cliente.telefono || "";
+
+      cargarPedidosDeClienteActual();
+    }
+
+    // Registrar cliente en Firestore
+    document.getElementById("btnRegistrarCliente").addEventListener("click", async () => {
+      const nombre = document.getElementById("regNombre").value.trim();
+      const telefono = document.getElementById("regTelefono").value.trim();
+      const ciudad = document.getElementById("regCiudad").value.trim();
+      const msgEl = document.getElementById("msgAcceso");
+
+      if (!nombre || !telefono) {
+        mostrarMensaje(msgEl, "Completa al menos tu nombre y tu teléfono para registrarte.", true);
+        return;
+      }
+
+      try {
+        const nuevoCliente = {
+          nombre,
+          telefono,
+          ciudad: ciudad || "No indicada",
+          registradoEn: new Date().toISOString()
+        };
+        await addDoc(clientesRef, nuevoCliente);
+        mostrarMensaje(msgEl, "¡Registro completado! Sesión iniciada.");
+        activarSesionCliente(nuevoCliente);
+      } catch (err) {
+        mostrarMensaje(msgEl, `Error al registrar: ${err.message}`, true);
+      }
+    });
+
+    // Iniciar sesión de cliente
+    document.getElementById("btnIniciarSesion").addEventListener("click", async () => {
+      const telefono = document.getElementById("loginTelefono").value.trim();
+      const nombreIngresado = document.getElementById("loginNombre").value.trim();
+      const msgEl = document.getElementById("msgAcceso");
+
+      if (!telefono && !nombreIngresado) {
+        mostrarMensaje(msgEl, "Ingresa tu teléfono o nombre para iniciar sesión.", true);
+        return;
+      }
+
+      try {
+        const snap = await getDocs(clientesRef);
+        const clientes = snap.docs.map((d) => d.data());
+        const encontrado = clientes.find(
+          (c) =>
+            (telefono && String(c.telefono || "").trim().toLowerCase() === telefono.toLowerCase()) ||
+            (nombreIngresado && String(c.nombre || "").trim().toLowerCase() === nombreIngresado.toLowerCase())
+        );
+
+        if (encontrado) {
+          activarSesionCliente(encontrado);
+          return;
+        }
+
+        // Si aún no estaba en la colección clientes, permite acceso rápido con los datos ingresados
+        activarSesionCliente({
+          nombre: nombreIngresado || "Cliente",
+          telefono: telefono || "No indicado",
+          ciudad: ""
+        });
+      } catch (err) {
+        mostrarMensaje(msgEl, `Error al iniciar sesión: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById("btnCerrarSesionCliente").addEventListener("click", () => {
+      clienteActual = null;
+      document.getElementById("vistaSesionActiva").classList.add("hidden");
+      document.getElementById("vistaAccesoForm").classList.remove("hidden");
+    });
+
+    document.getElementById("btnIrCotizador").addEventListener("click", () => irAPestana("cotizador"));
+    document.getElementById("btnIrRastreo").addEventListener("click", () => irAPestana("rastreo"));
+
+    async function obtenerTodosLosPedidos() {
+      try {
+        const q = query(pedidosRef, orderBy("creadoEn", "desc"));
+        const snap = await getDocs(q);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch {
+        const snap = await getDocs(pedidosRef);
+        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      }
+    }
+
+    async function cargarPedidosDeClienteActual() {
+      const cont = document.getElementById("listaPedidosClienteSesion");
+      if (!clienteActual) return;
+      cont.innerHTML = "Cargando tus pedidos...";
+
+      try {
+        const pedidos = await obtenerTodosLosPedidos();
+        const suyos = pedidos.filter(
+          (p) =>
+            (clienteActual.telefono &&
+              String(p.clienteTelefono || "").toLowerCase().includes(clienteActual.telefono.toLowerCase())) ||
+            (clienteActual.nombre &&
+              String(p.clienteNombre || "").toLowerCase().includes(clienteActual.nombre.toLowerCase()))
+        );
+
+        if (!suyos.length) {
+          cont.innerHTML = `<p class="muted">Aún no tienes cotizaciones o pedidos guardados.</p>`;
+          return;
+        }
+
+        cont.innerHTML = suyos
+          .map(
+            (p) => `
+          <div class="order-item">
+            <div class="order-header">
+              <strong>${p.codigo || "Pedido"}</strong>
+              <span class="badge">${p.estado || ESTADOS_PEDIDO[0]}</span>
+            </div>
+            <div>Prendas: ${p.cantidad || 1} • Total: <strong>$${Number(p.total || 0).toFixed(2)}</strong></div>
+            <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+          </div>
+        `
+          )
+          .join("");
+      } catch (err) {
+        cont.innerHTML = `<p class="muted">Error al cargar tus pedidos: ${err.message}</p>`;
+      }
+    }
 
     // Cálculo del cotizador
     const precioInput = document.getElementById("precioPagina");
@@ -510,17 +731,12 @@
     cantidadInput.addEventListener("input", calcularCotizacion);
     calcularCotizacion();
 
-    function mostrarMensaje(el, texto, esError = false) {
-      el.textContent = texto;
-      el.className = `status-msg ${esError ? "err" : "ok"}`;
-    }
-
     function generarCodigoPedido() {
       const num = Math.floor(1000 + Math.random() * 9000);
       return `GL-${num}`;
     }
 
-    // Guardar pedido en Firestore
+    // Guardar cotización en Firestore
     document.getElementById("btnGuardarPedido").addEventListener("click", async () => {
       const msgEl = document.getElementById("msgCotizador");
       const nombre = document.getElementById("clienteNombre").value.trim() || "Cliente sin nombre";
@@ -547,7 +763,7 @@
           creadoEn: new Date().toISOString()
         });
 
-        mostrarMensaje(msgEl, `Pedido ${codigo} guardado en Firestore correctamente.`);
+        mostrarMensaje(msgEl, `Cotización ${codigo} guardada en Firestore correctamente.`);
         cargarPedidosCotizador();
       } catch (err) {
         mostrarMensaje(msgEl, `No se pudo guardar en Firestore: ${err.message}`, true);
@@ -571,24 +787,13 @@
         `Envío: GRATIS ($0.00)`,
         `*Total: $${calc.total.toFixed(2)}*`,
         `Adelanto (50%): $${calc.adelanto.toFixed(2)}`,
-        `Contra entrega (50%): $${calc.contraEntrega ? calc.contraEntrega.toFixed(2) : calc.entrega.toFixed(2)}`,
+        `Contra entrega (50%): $${calc.entrega.toFixed(2)}`,
         `Enlace: ${enlace}`
       ].join("\n");
 
       const url = `https://wa.me/${WHATSAPP_GESTORA}?text=${encodeURIComponent(texto)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     });
-
-    async function obtenerTodosLosPedidos() {
-      try {
-        const q = query(pedidosRef, orderBy("creadoEn", "desc"));
-        const snap = await getDocs(q);
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      } catch {
-        const snap = await getDocs(pedidosRef);
-        return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      }
-    }
 
     async function cargarPedidosCotizador() {
       const listaEl = document.getElementById("listaCotizador");
@@ -665,60 +870,6 @@
       }
     });
 
-    // Inicio de sesión de clientes
-    document.getElementById("btnIngresarCliente").addEventListener("click", async () => {
-      const nombre = document.getElementById("loginClienteNombre").value.trim().toLowerCase();
-      const tel = document.getElementById("loginClienteTelefono").value.trim().toLowerCase();
-      const msgEl = document.getElementById("msgCliente");
-
-      if (!nombre || !tel) {
-        mostrarMensaje(msgEl, "Completa tu nombre y tu teléfono para ingresar.", true);
-        return;
-      }
-
-      try {
-        const pedidos = await obtenerTodosLosPedidos();
-        const suyos = pedidos.filter(
-          (p) =>
-            String(p.clienteNombre || "").toLowerCase().includes(nombre) &&
-            String(p.clienteTelefono || "").toLowerCase().includes(tel)
-        );
-
-        document.getElementById("vistaLoginCliente").classList.add("hidden");
-        document.getElementById("vistaPanelCliente").classList.remove("hidden");
-        document.getElementById("tituloClienteActivo").textContent = `Pedidos de ${document.getElementById("loginClienteNombre").value.trim()}`;
-        document.getElementById("subtituloClienteActivo").textContent = `Tel: ${document.getElementById("loginClienteTelefono").value.trim()}`;
-
-        const listaCliente = document.getElementById("pedidosClienteLista");
-        if (!suyos.length) {
-          listaCliente.innerHTML = `<p class="muted">No encontramos pedidos registrados con esos datos todavía.</p>`;
-          return;
-        }
-
-        listaCliente.innerHTML = suyos
-          .map(
-            (p) => `
-          <div class="order-item">
-            <div class="order-header">
-              <strong>${p.codigo || "Pedido"}</strong>
-              <span class="badge">${p.estado || ESTADOS_PEDIDO[0]}</span>
-            </div>
-            <div>Prendas: ${p.cantidad || 1} • Total: <strong>$${Number(p.total || 0).toFixed(2)}</strong></div>
-            <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
-          </div>
-        `
-          )
-          .join("");
-      } catch (err) {
-        mostrarMensaje(msgEl, `Error al consultar tus pedidos: ${err.message}`, true);
-      }
-    });
-
-    document.getElementById("btnSalirCliente").addEventListener("click", () => {
-      document.getElementById("vistaPanelCliente").classList.add("hidden");
-      document.getElementById("vistaLoginCliente").classList.remove("hidden");
-    });
-
     // Acceso y panel de gestora
     document.getElementById("btnEntrarGestora").addEventListener("click", async () => {
       const clave = document.getElementById("claveGestora").value;
@@ -768,6 +919,7 @@
                 </div>
                 <div class="muted">Tel: ${p.clienteTelefono || "-"} • Prendas: ${p.cantidad || 1}</div>
                 <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
+                <button class="btn btn-primary btn-confirmar-cot" data-id="${p.id}" type="button">Confirmar cotización</button>
                 <label style="margin-top:8px;">Actualizar estado</label>
                 <select class="select-estado" data-id="${p.id}">
                   ${optionsHtml}
@@ -776,6 +928,20 @@
             `;
           })
           .join("");
+
+        contEl.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const pedidoId = btn.dataset.id;
+            const estadoConfirmado = "Cotización confirmada — Pendiente adelanto (50%)";
+            try {
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: estadoConfirmado });
+              alert("Cotización confirmada.");
+              cargarPedidosGestora();
+            } catch (err) {
+              alert(`Error al confirmar: ${err.message}`);
+            }
+          });
+        });
 
         contEl.querySelectorAll(".select-estado").forEach((sel) => {
           sel.addEventListener("change", async () => {
