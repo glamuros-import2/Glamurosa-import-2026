@@ -648,6 +648,45 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
+    function formatearTelefonoWhatsapp(telRaw) {
+      let limpio = String(telRaw || "").replace(/\D/g, "");
+      if (!limpio) return "";
+      if (limpio.startsWith("0") && limpio.length === 11) {
+        limpio = "58" + limpio.slice(1);
+      } else if (
+        limpio.length === 10 &&
+        (limpio.startsWith("414") ||
+          limpio.startsWith("424") ||
+          limpio.startsWith("412") ||
+          limpio.startsWith("416") ||
+          limpio.startsWith("426"))
+      ) {
+        limpio = "58" + limpio;
+      }
+      return limpio;
+    }
+
+    function armarUrlWhatsappCliente(pedido, estadoOverride = null) {
+      const tel = formatearTelefonoWhatsapp(pedido.clienteTelefono);
+      if (!tel) return "";
+
+      const estadoActual = estadoOverride || pedido.estado || ESTADOS_PEDIDO[0];
+      const totalStr = Number(pedido.total || 0).toFixed(2);
+      const adelantoStr = Number(pedido.adelanto || 0).toFixed(2);
+      const contraStr = Number(pedido.contraEntrega || 0).toFixed(2);
+
+      const mensaje = [
+        "*Glamurosa Import — Actualización de tu Pedido*",
+        `Hola ${pedido.clienteNombre || "clienta"}, tu pedido *${pedido.codigo || ""}* ha sido actualizado.`,
+        `Estado actual: *${estadoActual}*`,
+        `Total: $${totalStr}`,
+        `Adelanto (50%): $${adelantoStr}`,
+        `Contra entrega (50%): $${contraStr}`
+      ].join("\n");
+
+      return `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`;
+    }
+
     // Cambiar modo Login / Registro en pantalla inicial
     const btnModoLogin = document.getElementById("btnModoLogin");
     const btnModoRegistro = document.getElementById("btnModoRegistro");
@@ -1074,6 +1113,8 @@
               ? `<div class="aviso-confirmada">Pago reportado: $${Number(p.pagoReportado.monto || 0).toFixed(2)} • ${p.pagoReportado.metodo || ""} • Ref: ${p.pagoReportado.referencia || "-"}</div>`
               : "";
 
+            const urlCliente = armarUrlWhatsappCliente(p);
+
             return `
               <div class="order-item ${p.pagoReportado ? "confirmada" : ""}">
                 <div class="order-header">
@@ -1084,6 +1125,11 @@
                 <div class="muted">Adelanto 50%: $${Number(p.adelanto || 0).toFixed(2)} • Contra entrega 50%: $${Number(p.contraEntrega || 0).toFixed(2)}</div>
                 ${pagoHtml}
                 <button class="btn btn-primary btn-confirmar-cot" data-id="${p.id}" type="button">Confirmar cotización</button>
+                ${
+                  urlCliente
+                    ? `<a class="btn btn-whatsapp" href="${urlCliente}" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; text-decoration:none;">Notificar al cliente por WhatsApp</a>`
+                    : `<div class="muted" style="margin-top:8px;">Sin número válido para notificar por WhatsApp</div>`
+                }
                 <label style="margin-top:8px;">Actualizar estado</label>
                 <select class="select-estado" data-id="${p.id}">
                   ${optionsHtml}
@@ -1096,11 +1142,17 @@
         cont.querySelectorAll(".btn-confirmar-cot").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const pedidoId = btn.dataset.id;
+            const pedidoObj = pedidos.find((item) => item.id === pedidoId);
+            const nuevoEstado = "Adelanto confirmado — Comprando en SHEIN";
+
             try {
-              await updateDoc(doc(db, "pedidos", pedidoId), {
-                estado: "Adelanto confirmado — Comprando en SHEIN"
-              });
-              alert("Pedido / adelanto confirmado.");
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: nuevoEstado });
+              const urlAviso = pedidoObj ? armarUrlWhatsappCliente(pedidoObj, nuevoEstado) : "";
+              if (urlAviso) {
+                window.open(urlAviso, "_blank", "noopener,noreferrer");
+              } else {
+                alert("Pedido / adelanto confirmado.");
+              }
               cargarPedidosGestora();
             } catch (err) {
               alert(`Error al confirmar: ${err.message}`);
@@ -1111,9 +1163,18 @@
         cont.querySelectorAll(".select-estado").forEach((sel) => {
           sel.addEventListener("change", async () => {
             const pedidoId = sel.dataset.id;
+            const pedidoObj = pedidos.find((item) => item.id === pedidoId);
+            const nuevoEstado = sel.value;
+
             try {
-              await updateDoc(doc(db, "pedidos", pedidoId), { estado: sel.value });
-              alert(`Estado actualizado a: ${sel.value}`);
+              await updateDoc(doc(db, "pedidos", pedidoId), { estado: nuevoEstado });
+              const urlAviso = pedidoObj ? armarUrlWhatsappCliente(pedidoObj, nuevoEstado) : "";
+              if (urlAviso) {
+                window.open(urlAviso, "_blank", "noopener,noreferrer");
+              } else {
+                alert(`Estado actualizado a: ${nuevoEstado}`);
+              }
+              cargarPedidosGestora();
             } catch (err) {
               alert(`Error al actualizar: ${err.message}`);
             }
